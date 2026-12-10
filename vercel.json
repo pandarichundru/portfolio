@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node build.mjs && mkdir -p public && cp -R index.html Pandari-Chundru-Portfolio.html assets css js manifest.webmanifest sw.js public/",
+  "outputDirectory": "public"
+}
