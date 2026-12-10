@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Design Tokens & Unified Motion Architecture
+   Ivory / near-black editorial palette with a vermilion accent
+   ========================================================================== */
+
+@property --angle-1 {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -72deg;
+}
+
+@property --angle-2 {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 145deg;
+}
+
+@property --rim-shift {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 30%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Editorial Palette */
+  --bg: #f3f1ec;
+  --band: #e9e5db;
+  --card: #fffdf8;
+  --ink: #14130f;
+  --muted: #57534a;
+  --mut: var(--muted);
+  --line: rgba(20, 19, 15, 0.14);
+  --line-strong: rgba(20, 19, 15, 0.24);
+  --glyph: #14130f;
+
+  /* Accent (Alex Rivera vermilion + WCAG AA text variant) */
+  --acc: #ff5a36;
+  --acc-text: #b9361e;
+  --acc-soft: rgba(255, 90, 54, 0.12);
+
+  /* Clear Liquid Glass Tokens (Transparent center, crisp specular bezel) */
+  --glass-clear: rgba(255, 255, 255, 0.08);
+  --glass-tint: rgba(243, 241, 236, 0.18);
+  --glass-fallback-bg: rgba(255, 253, 248, 0.56);
+  --glass-edge-hi: rgba(255, 255, 255, 0.94);
+  --glass-edge-mid: rgba(255, 255, 255, 0.42);
+  --glass-edge-lo: rgba(45, 35, 22, 0.18);
+  --glass-caustic-a: rgba(255, 255, 255, 0.55);
+  --glass-caustic-b: rgba(20, 19, 15, 0.08);
+  --glass-shadow: rgba(26, 20, 14, 0.14);
+  --glass-shadow-deep: rgba(26, 20, 14, 0.24);
+
+  /* Neumorphic Rocker Tokens */
+  --rocker-well: #e3ded2;
+  --rocker-cap: #fffdf8;
+  --rocker-hi: rgba(255, 255, 255, 0.88);
+  --rocker-lo: rgba(20, 19, 15, 0.18);
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Motion Curves & Unified Spring Timing */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-sheet: cubic-bezier(0.76, 0, 0.24, 1);
+  --spring: linear(
+    0, 0.35 9%, 0.85 20%, 1.1 31%, 1.06 42%, 0.99 57%, 1.005 75%, 1
+  );
+  --spring-snappy: linear(
+    0, 0.42 10%, 0.92 24%, 1.05 38%, 1.01 58%, 0.998 78%, 1
+  );
+
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-spring: 620ms;
+  --dur-slow: 820ms;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --section-y: clamp(var(--space-8), 11vw, 144px);
+  --gutter: 24px;
+
+  /* Type scale */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 19px;
+  --fs-display-sm: clamp(36px, 4.6vw, 56px);
+  --fs-display-md: clamp(40px, 5.8vw, 76px);
+  --fs-display-lg: clamp(44px, 7.2vw, 102px);
+
+  /* Radius scale */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --wrap-max: 1100px;
+  --nav-h: 52px;
+  --hit: 44px;
+
+  /* Shadow scale */
+  --shadow-sm: 0 2px 6px -2px var(--glass-shadow);
+  --shadow-md: 0 18px 34px -22px var(--glass-shadow-deep), var(--shadow-sm);
+  --shadow-lg: 0 34px 60px -26px var(--glass-shadow-deep);
+
+  /* One glass recipe: lit top edge, shaded base, warm/cool refraction, hairline */
+  --glass-rim:
+    inset 0 1px 0 var(--glass-edge-hi),
+    inset 0 -1px 0 var(--glass-edge-lo),
+    inset 1px 0 0 rgba(255, 138, 110, 0.32),
+    inset -1px 0 0 rgba(120, 140, 255, 0.32),
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+  --glass-fill: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 80%, transparent) 0%,
+    color-mix(in srgb, var(--card) 38%, transparent) 100%
+  );
+  --panel-fill: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--card) 78%, transparent),
+    color-mix(in srgb, var(--card) 30%, transparent) 55%,
+    color-mix(in srgb, var(--ca, var(--acc)) 9%, transparent)
+  );
+  --focus-ring: var(--ink);
+
+  /* Category colours (shared by panels, flashcards and the case dialog) */
+  --cat-data: var(--acc);
+  --cat-support: #5b50e8;
+  --cat-ai: #0f8f82;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --portfolio-dark: 1;
+  --raised: #262630;
+  --panel-fill: linear-gradient(145deg, rgb(33 33 42 / 96%), rgb(28 28 36 / 93%) 60%);
+  --glass-fill: linear-gradient(180deg, rgb(48 48 59 / 94%), rgb(36 36 46 / 94%) 48%, rgb(30 30 39 / 94%));
+  --glass-rim: inset 0 1px 0 rgb(242 239 232 / 44%), inset 0 0 0 1px rgb(242 239 232 / 21%), inset 0 3px 5px -4px var(--ink);
+
+  --bg: #0c0c10;
+  --band: #141419;
+  --card: #1c1c24;
+  --ink: #f2efe8;
+  --muted: #cfccd4;
+  --mut: var(--muted);
+  --line: rgb(242 239 232 / 20%);
+  --line-strong: rgb(242 239 232 / 34%);
+  --glyph: var(--ink);
+
+  --acc: #ff6240;
+  --acc-text: #ff8a70;
+  --acc-soft: rgba(255, 98, 64, 0.16);
+
+  --glass-clear: rgba(16, 16, 22, 0.18);
+  --glass-tint: rgba(22, 22, 30, 0.26);
+  --glass-fallback-bg: rgba(22, 22, 30, 0.56);
+  --glass-edge-hi: rgba(255, 255, 255, 0.44);
+  --glass-edge-mid: rgba(255, 255, 255, 0.16);
+  --glass-edge-lo: rgba(0, 0, 0, 0.6);
+  --glass-caustic-a: rgba(255, 255, 255, 0.22);
+  --glass-caustic-b: rgba(255, 255, 255, 0.06);
+  --glass-shadow: rgb(0 0 0 / 24%);
+  --glass-shadow-deep: rgb(0 0 0 / 36%);
+
+  --rocker-well: #191922;
+  --rocker-cap: #262632;
+  --rocker-hi: rgba(255, 255, 255, 0.16);
+  --rocker-lo: rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --portfolio-dark: 1;
+    --raised: #262630;
+    --panel-fill: linear-gradient(145deg, rgb(33 33 42 / 96%), rgb(28 28 36 / 93%) 60%);
+    --glass-fill: linear-gradient(180deg, rgb(48 48 59 / 94%), rgb(36 36 46 / 94%) 48%, rgb(30 30 39 / 94%));
+    --glass-rim: inset 0 1px 0 rgb(242 239 232 / 44%), inset 0 0 0 1px rgb(242 239 232 / 21%), inset 0 3px 5px -4px var(--ink);
+
+    --bg: #0c0c10;
+    --band: #141419;
+    --card: #1c1c24;
+    --ink: #f2efe8;
+    --muted: #cfccd4;
+    --mut: var(--muted);
+    --line: rgb(242 239 232 / 20%);
+    --line-strong: rgb(242 239 232 / 34%);
+    --glyph: var(--ink);
+
+    --acc: #ff6240;
+    --acc-text: #ff8a70;
+    --acc-soft: rgba(255, 98, 64, 0.16);
+
+    --glass-clear: rgba(16, 16, 22, 0.18);
+    --glass-tint: rgba(22, 22, 30, 0.26);
+    --glass-fallback-bg: rgba(22, 22, 30, 0.56);
+    --glass-edge-hi: rgba(255, 255, 255, 0.44);
+    --glass-edge-mid: rgba(255, 255, 255, 0.16);
+    --glass-edge-lo: rgba(0, 0, 0, 0.6);
+    --glass-caustic-a: rgba(255, 255, 255, 0.22);
+    --glass-caustic-b: rgba(255, 255, 255, 0.06);
+    --glass-shadow: rgb(0 0 0 / 24%);
+    --glass-shadow-deep: rgb(0 0 0 / 36%);
+
+    --rocker-well: #191922;
+    --rocker-cap: #262632;
+    --rocker-hi: rgba(255, 255, 255, 0.16);
+    --rocker-lo: rgba(0, 0, 0, 0.65);
+  }
+}

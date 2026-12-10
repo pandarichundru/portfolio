@@ -1,18 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Animation</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pandari Chundru — Data, Application Support &amp; AI</title>
+  <meta name="description" content="Pandari Chundru — portfolio focused on data, application support, SQL, Python and AI evaluation.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c10" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pandari Chundru — Data, Application Support &amp; AI">
+  <meta property="og:description" content="I explore data, solve application problems and evaluate AI — bringing curiosity and clarity to complex systems.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pandari Chundru, data, application support and AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pandari Chundru — Data, Application Support &amp; AI">
+  <meta name="twitter:image" content="assets/og.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Pandari Chundru","jobTitle":"Data, application support and AI evaluation","description":"Works across data, enterprise application support and AI model evaluation with SQL and Python.","knowsAbout":["SQL","Python","Application support","Enterprise applications","LLM evaluation","Code review"],"sameAs":["https://github.com/pandarichundru"]}
+  </script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('pc-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
-    <div class="container">
-        <svg class="hello-svg" viewBox="0 0 1230.94 414.57">
-            <path d="M-293.58-104.62S-103.61-205.49-60-366.25c9.13-32.45,9-58.31,0-74-10.72-18.82-49.69-33.21-75.55,31.94-27.82,70.11-52.22,377.24-44.11,322.48s34-176.24,99.89-183.19c37.66-4,49.55,23.58,52.83,47.92a117.06,117.06,0,0,1-3,45.32c-7.17,27.28-20.47,97.67,33.51,96.86,66.93-1,131.91-53.89,159.55-84.49,31.1-36.17,31.1-70.64,19.27-90.25-16.74-29.92-69.47-33-92.79,16.73C62.78-179.86,98.7-93.8,159-81.63S302.7-99.55,393.3-269.92c29.86-58.16,52.85-114.71,46.14-150.08-7.44-39.21-59.74-54.5-92.87-8.7-47,65-61.78,266.62-34.74,308.53S416.62-58,481.52-130.31s133.2-188.56,146.54-256.23c14-71.15-56.94-94.64-88.4-47.32C500.53-375,467.58-229.49,503.3-127a73.73,73.73,0,0,0,23.43,33.67c25.49,20.23,55.1,16,77.46,6.32a111.25,111.25,0,0,0,30.44-19.87c37.73-34.23,29-36.71,64.58-127.53C724-284.3,785-298.63,821-259.13a71,71,0,0,1,13.69,22.56c17.68,46,6.81,80-6.81,107.89-12,24.62-34.56,42.72-61.45,47.91-23.06,4.45-48.37-.35-66.48-24.27a78.88,78.88,0,0,1-12.66-25.8c-14.75-51,4.14-88.76,11-101.41,6.18-11.39,37.26-69.61,103.42-42.24,55.71,23.05,100.66-23.31,100.66-23.31" transform="translate(311.08 476.02)" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-miterlimit:10;stroke-width:35px" />
-        </svg>
-        <button id="get-started-btn" class="get-started hidden">View Portfolio</button>
+  <a class="skip" href="#work">Skip to selected work</a>
+
+  <!-- Shared SVG Filters (Gooey Gravity Nav + Dynamic Optical Liquid Glass Lenses) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs id="optical-defs">
+      <filter id="goo" x="-35%" y="-160%" width="170%" height="420%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8.5" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- PC Editorial Monogram -->
+  <a class="brand" href="#top" data-t="top" data-magnetic aria-label="Pandari Chundru, home">
+    <svg class="brand-mark" viewBox="0 0 56 44" fill="none" aria-hidden="true">
+      <path class="brand-p" d="M9 36V8M5.8 8H19c6 0 10 3.7 10 8.8s-4 8.8-10 8.8H9M5.8 36h7.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="brand-c" d="M46.5 13.5a13.4 13.4 0 1 0 .4 17.2" stroke-width="2.6" stroke-linecap="round"/>
+      <circle class="brand-dot" cx="46.8" cy="13.2" r="2.3"/>
+    </svg>
+    <span class="brand-name">Pandari Chundru</span>
+  </a>
+
+  <!-- Primary Gooey Gravity Liquid Glass Navigation -->
+  <nav class="nav glass" id="nav" aria-label="Primary">
+    <div class="fx" aria-hidden="true"><span class="pill"></span></div>
+    <ul>
+      <li><a href="#top" data-t="top">Home</a></li>
+      <li><a href="#work" data-t="work">Work</a></li>
+      <li><a href="#about" data-t="about">About</a></li>
+      <li><a href="#contact" data-t="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Mobile / Fullscreen Sheet Trigger -->
+  <button class="burger glass" id="burger" data-magnetic aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+    <i></i><i></i>
+  </button>
+
+  <nav class="sheet" id="sheet" aria-label="Fullscreen navigation" inert>
+    <a href="#top" data-t="top">Home</a>
+    <a href="#work" data-t="work">Work</a>
+    <a href="#about" data-t="about">About</a>
+    <a href="#contact" data-t="contact">Contact</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <div class="in">
+        <div class="eyebrow">Data, application support and AI</div>
+        <h1>Hi, I'm <em>Pandari Chundru.</em></h1>
+        <p>I explore data, solve application problems and evaluate AI — bringing curiosity and clarity to complex systems.</p>
+        <div class="row">
+          <a class="btn solid" href="#work" data-t="work" data-magnetic>
+            <span class="btn-label">View work</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn glass" href="#contact" data-t="contact" data-magnetic>
+            <span class="btn-label">Get in touch</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-bar">
+        <span class="hint"><span class="hint-dot" aria-hidden="true"></span>Drag to orbit</span>
+        <label class="motion-control" title="Toggle terrain animation">
+          <input id="motionToggle" type="checkbox" role="switch" checked>
+          <span class="rocker" aria-hidden="true"></span>
+          <span>Motion</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- WORK -->
+    <section class="wrap" id="work">
+      <div class="sec-h">
+        <div>
+          <div class="eyebrow work-kicker">Selected work</div>
+          <h2>Work &amp; interests.</h2>
+          <p class="work-intro">One public project, plus the kinds of problems I work on every day. Concept rows are illustrations, not client work. <span class="hover-only">Hover or focus a row to preview it.</span></p>
+        </div>
+
+        <div class="seg glass" id="filterSeg" role="radiogroup" aria-label="Filter projects" style="--n:4">
+          <i class="ind" aria-hidden="true"></i>
+          <label><input type="radio" name="filter" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="filter" value="data"><span>Data</span></label>
+          <label><input type="radio" name="filter" value="support"><span>Support</span></label>
+          <label><input type="radio" name="filter" value="ai"><span>AI</span></label>
+        </div>
+      </div>
+
+      <div class="projects" id="projects">
+        <!-- 01: EAM Academy (Public Project) -->
+        <article class="proj proj--feature" data-cat="data" style="--c1:#ff5a36;--c2:#ffb703">
+          <div class="thumb" aria-hidden="true">
+            <div class="fc-head"><strong>EAM Academy curriculum</strong><span>Public project</span></div>
+            <pre class="fc-code">SELECT asset_id FROM eam;</pre><ol class="fc-list"><li><em>Learn</em><span>Assets, EAM and orders</span></li><li><em>Practise</em><span>SQL playground</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat"><span class="live-badge">Live project</span> Data</div>
+            <h3>
+              <a href="https://pandarichundru.github.io/eam-academy/" target="_blank" rel="noopener" aria-label="Open EAM Academy">
+                EAM Academy <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </h3>
+            <p>A learning platform for enterprise applications, SQL and database concepts, with hands-on practice.</p>
+            <div class="project-tags"><span>SQL</span><span>Learning platform</span><span>GitHub Pages</span></div>
+            <div class="project-links">
+              <button type="button" class="case-btn">Case study</button>
+              <a href="https://pandarichundru.github.io/eam-academy/" target="_blank" rel="noopener">Open project <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/pandarichundru/eam-academy" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <template class="case-tpl" data-kind="Public project · Data" data-title="EAM Academy" data-link="https://pandarichundru.github.io/eam-academy/" data-link-label="Open EAM Academy"><p data-h="The problem">Enterprise asset management and SQL are hard to learn without a safe place to practise on realistic concepts.</p><p data-h="Approach">A learning site that pairs short lessons on enterprise applications and database concepts with a hands-on SQL playground, so each idea can be tried straight away.</p><ul data-h="Tools" class="case-tools"><li>SQL</li><li>Learning platform</li><li>GitHub Pages</li></ul></template>
+        </article>
+
+        <!-- 02: Application Support (Conceptual) -->
+        <article class="proj" data-cat="support" style="--c1:#4b3fe0;--c2:#8f7bff">
+          <div class="thumb" aria-hidden="true">
+            <div class="fc-head"><strong>Troubleshooting flow</strong><span>Concept</span></div>
+            <ol class="fc-list"><li><em>Observe</em><span>Watch the behaviour</span></li><li><em>Isolate</em><span>Find the failing step</span></li><li><em>Verify</em><span>Check against the workflow</span></li><li><em>Resolve</em><span>Fix and record it</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat">Focus · Applications</div>
+            <h3>Application support</h3>
+            <p>Investigating application behaviour, troubleshooting issues and validating workflows.</p>
+            <div class="project-tags"><span>Troubleshooting</span><span>Workflows</span></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
+          </div>
+          <template class="case-tpl" data-kind="Concept · Applications" data-title="Application support"><p data-h="The problem">Application issues usually arrive as symptoms, not causes.</p><p data-h="Approach">Observe the behaviour, isolate the step that fails, verify the fix against the workflow, then resolve and record what happened.</p><ul data-h="Tools" class="case-tools"><li>Troubleshooting</li><li>Workflows</li></ul></template>
+        </article>
+
+        <!-- 03: AI Model Evaluation (Conceptual) -->
+        <article class="proj" data-cat="ai" style="--c1:#2ec4b6;--c2:#1b4965">
+          <div class="thumb" aria-hidden="true">
+            <div class="fc-head"><strong>Response evaluation</strong><span>Concept</span></div>
+            <ol class="fc-list"><li><em>Prompt</em><span>Python and SQL task</span></li><li><em>Compare</em><span>Response A against Response B</span></li><li><em>Rank</em><span>Choose the stronger answer</span></li><li><em>Explain</em><span>Say what to fix and why</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat">Experience · AI</div>
+            <h3>AI model evaluation</h3>
+            <p>Reviewing AI-generated Python and SQL code, ranking responses and explaining corrections.</p>
+            <div class="project-tags"><span>Python</span><span>SQL</span><span>Response ranking</span></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
+          </div>
+          <template class="case-tpl" data-kind="Experience · AI" data-title="AI model evaluation"><p data-h="The problem">AI-generated code can look right and still be wrong.</p><p data-h="Approach">Review Python and SQL responses against the prompt, rank them, and write feedback that explains what to correct and why.</p><ul data-h="Tools" class="case-tools"><li>Python</li><li>SQL</li><li>Response ranking</li></ul></template>
+        </article>
+
+        <!-- 04: SQL & Databases (Conceptual) -->
+        <article class="proj" data-cat="data" style="--c1:#3a1a10;--c2:#ff5a36">
+          <div class="thumb" aria-hidden="true">
+            <div class="fc-head"><strong>Relational query</strong><span>Concept</span></div>
+            <pre class="fc-code">SELECT r.id, s.status
+FROM records r
+JOIN states s ON s.id = r.state_id
+WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match what the data should say</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat">Focus · Data</div>
+            <h3>SQL &amp; databases</h3>
+            <p>Exploring relational data, query logic, database structures and practical problem solving.</p>
+            <div class="project-tags"><span>Query logic</span><span>Relational data</span></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
+          </div>
+          <template class="case-tpl" data-kind="Concept · Data" data-title="SQL &amp; databases"><p data-h="The problem">A query that runs is not always a query that answers the question.</p><p data-h="Approach">Reason through joins, filters and table structure, then check the returned rows against what the data should say.</p><ul data-h="Tools" class="case-tools"><li>Query logic</li><li>Relational data</li></ul></template>
+        </article>
+
+        <!-- 05: Testing & Validation (Conceptual) -->
+        <article class="proj" data-cat="support" style="--c1:#2d2a86;--c2:#6c63ff">
+          <div class="thumb" aria-hidden="true">
+            <div class="fc-head"><strong>Edge-case checklist</strong><span>Concept</span></div>
+            <ol class="fc-list"><li><em>Expected</em><span>Normal behaviour passes</span></li><li><em>Boundary</em><span>Limits and null values</span></li><li><em>Document</em><span>Findings others can reproduce</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat">Focus · Applications</div>
+            <h3>Testing &amp; validation</h3>
+            <p>Checking expected behaviour, documenting findings and communicating technical issues clearly.</p>
+            <div class="project-tags"><span>Testing</span><span>Documentation</span></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
+          </div>
+          <template class="case-tpl" data-kind="Concept · Applications" data-title="Testing &amp; validation"><p data-h="The problem">Technical issues are hard to act on when reports are vague.</p><p data-h="Approach">Check expected behaviour first, then boundary and null cases, and document findings so someone else can reproduce them.</p><ul data-h="Tools" class="case-tools"><li>Testing</li><li>Documentation</li></ul></template>
+        </article>
+
+        <!-- 06: Python & AI Reasoning (Conceptual) -->
+        <article class="proj" data-cat="ai" style="--c1:#0f766e;--c2:#5fd6c8">
+          <div class="thumb" aria-hidden="true">
+            <div class="fc-head"><strong>Reasoning trace</strong><span>Concept</span></div>
+            <pre class="fc-code">def audit(answer, cases):
+    trace = verify(answer, cases)
+    return explain(trace)</pre><ol class="fc-list"><li><em>Inspect</em><span>Read the code</span></li><li><em>Trace</em><span>Follow it through test cases</span></li><li><em>Explain</em><span>Describe the error and fix</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat">Focus · AI &amp; code</div>
+            <h3>Python &amp; AI reasoning</h3>
+            <p>Examining code correctness, identifying errors and improving explanations through evaluation.</p>
+            <div class="project-tags"><span>Code review</span><span>Reasoning</span></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
+          </div>
+          <template class="case-tpl" data-kind="Concept · AI and code" data-title="Python &amp; AI reasoning"><p data-h="The problem">Explanations of code often skip why it fails.</p><p data-h="Approach">Inspect the code, trace its logic against test cases, and explain the error and the fix in plain language.</p><ul data-h="Tools" class="case-tools"><li>Code review</li><li>Reasoning</li></ul></template>
+        </article>
+      </div>
+
+      <p class="sample" id="projectCount" role="status" aria-live="polite">6 entries · Public work, experience and areas of focus. Illustrations are conceptual.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="wrap cols">
+        <div>
+          <div class="about-panel about-intro">
+          <div class="eyebrow about-kicker">Background</div>
+          <h2>A little about me.</h2>
+          <p>I'm interested in the space between data, enterprise applications and artificial intelligence. I enjoy understanding how systems work, investigating issues and making technical information easier to understand.</p>
+          <p>My experience includes application support and AI model evaluation, with Python and SQL code review, response ranking and written feedback. I also build educational tools for practical learning.</p>
+          </div>
+          <p class="now"><strong>Right now:</strong> growing EAM Academy and reviewing AI-generated Python and SQL.</p>
+          <div class="stats">
+            <div><strong>SQL</strong><span>data &amp; databases</span></div>
+            <div><strong>AI</strong><span>model evaluation</span></div>
+            <div><strong>EAM</strong><span>enterprise applications</span></div>
+          </div>
+        </div>
+        <div class="toolkit">
+          <h3 class="skills-h">Toolkit</h3>
+          <div class="skill-group"><h4>Data</h4><ul class="skills"><li>SQL</li><li>Python</li><li>Relational databases</li></ul></div>
+          <div class="skill-group"><h4>Applications</h4><ul class="skills"><li>Application support</li><li>Enterprise applications</li><li>Troubleshooting</li><li>Workflow validation</li><li>Technical documentation</li></ul></div>
+          <div class="skill-group"><h4>AI</h4><ul class="skills"><li>LLM evaluation</li><li>Code review</li><li>Response ranking</li><li>AI training</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="wrap contact" id="contact" tabindex="-1" data-email="" data-linkedin="https://www.linkedin.com/in/pandari-sainath-chundru-200bb2205/" data-resume="assets/Pandari_Chundru_CV.pdf">
+      <div class="eyebrow contact-kicker">Connect</div>
+      <h2>Let's make something <em>useful.</em></h2>
+      <p>Explore my public work and connect through GitHub. I am interested in data, application support and AI opportunities.</p>
+      <div class="contact-field">
+        <a class="mail" href="https://github.com/pandarichundru" target="_blank" rel="noopener">github.com/pandarichundru</a>
+        <button class="btn solid ghost" id="copyBtn" type="button" data-copy="https://github.com/pandarichundru" data-magnetic>
+          <span class="btn-label">Copy link</span>
+        </button>
+      </div>
+      <div class="contact-actions">
+        <a class="btn solid" href="https://github.com/pandarichundru" target="_blank" rel="noopener" data-magnetic>
+          <span class="btn-label">Open GitHub</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn glass" id="mailBtn" href="#" hidden data-magnetic><span class="btn-label">Email me</span></a>
+        <a class="btn glass" id="linkedinBtn" href="#" hidden data-magnetic><span class="btn-label">LinkedIn</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn glass" id="resumeBtn" href="#" hidden data-magnetic><span class="btn-label">Résumé (PDF)</span></a>
+      </div>
+      <div class="status" id="copyStatus" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Pandari Chundru. <span class="kbd-hint">Press <kbd>T</kbd> for theme, <kbd>F</kbd> for filter.</span></span>
+    <div class="seg glass" id="themeSeg" role="radiogroup" aria-label="Theme" style="--n:3">
+      <i class="ind" aria-hidden="true"></i>
+      <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
     </div>
-    <script src="assets/js/script.js"></script>
+    <details class="credits">
+      <summary>Interaction inspiration</summary>
+      <p>
+        Original implementations inspired by
+        <a href="https://codepen.io/Petr-Knoll/pen/QwWLZdx" target="_blank" rel="noopener">Glass Button</a>,
+        <a href="https://codepen.io/jh3y/pen/vEEZxOM" target="_blank" rel="noopener">Dynamic Toggle</a>,
+        <a href="https://codepen.io/Petr-Knoll/pen/qEBWjRV" target="_blank" rel="noopener">Push Button</a>,
+        <a href="https://codepen.io/jkantner/pen/RwmoqNP" target="_blank" rel="noopener">Neumorphic Rocker Switch</a>,
+        <a href="https://codepen.io/prisoner849/pen/vYMvpXX" target="_blank" rel="noopener">Letterfall</a>,
+        <a href="https://codepen.io/dev_loop/pen/abxJMxL" target="_blank" rel="noopener">Sticky/Stretching Cursor</a>,
+        <a href="https://codepen.io/DenDionigi/pen/JodwNzX" target="_blank" rel="noopener">Apple Liquid Glass Switcher</a>,
+        <a href="https://codepen.io/maxuiux/pen/VYLQJoy" target="_blank" rel="noopener">Liquid Glass Slider</a> and
+        <a href="https://codepen.io/simeydotme/pen/qEBmggz" target="_blank" rel="noopener">Gooey Gravity Navigation</a>.
+      </p>
+    </details>
+  </footer>
+
+  <dialog class="case" id="caseDialog" aria-labelledby="caseTitle">
+    <button type="button" class="case-close" data-close aria-label="Close case study">×</button>
+    <div class="case-body"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/glass.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/cursor.js"></script>
+  <script defer src="js/letterfall.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/app.js"></script>
+<script defer src="js/lens.js"></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" fill="none">
+  <!-- Editorial P + interlocking C monogram (light/dark adaptive via currentColor + --acc) -->
+  <path d="M9 36V8M5.8 8H19c6 0 10 3.7 10 8.8s-4 8.8-10 8.8H9M5.8 36h7.4" stroke="#14130f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46.5 13.5a13.4 13.4 0 1 0 .4 17.2" stroke="#ff5a36" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="46.8" cy="13.2" r="2.2" fill="#ff5a36"/>
+</svg>

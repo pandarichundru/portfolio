@@ -1,87 +1,42 @@
-<h1 align="center">✨ Pandari Chundru - Portfolio ✨</h1>
+# Pandari-Chundru-Portfolio
 
-<p align="center">
-  🚀 A modern, responsive portfolio showcasing my work in <strong>Data Engineering</strong>, <strong>Cloud</strong>, and <strong>Analytics</strong>.<br/>
-  Built with love, clean code & minimal animations 
-</p>
+Pandari Chundru’s personal portfolio covers data analysis, enterprise application support and AI model evaluation. The Work section features EAM Academy, with links to the live project and source code. Visitors can filter the work, open case studies, explore the toolkit and download the résumé.
 
----
+## Open the portfolio
 
-## 🔥 LIVE DEMO
+Open [the portfolio on GitHub Pages](https://pandarichundru.github.io/portfolio/) or download [Pandari-Chundru-Portfolio.html](./Pandari-Chundru-Portfolio.html) and open it locally. The standalone file embeds the styles, scripts, fonts and résumé PDF.
 
-<p align="center">
-  <a href="https://pandarichundru.vercel.app" target="_blank">
-    <img src="https://img.shields.io/badge/View%20Live%20Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
-  </a>
-</p>
+## Run locally
 
----
+From the repository root, run the following command and open **http://localhost:8000**.
 
-## 📁 FOLDER STRUCTURE
-
-```bash
-pandari-portfolio/
-├── index.html                # Landing animation page
-├── portfolio.html            # Full portfolio page
-├── assets/
-│   ├── css/                  # Tailwind + custom styles
-│   ├── js/                   # JS effects and time
-│   ├── images/               # Project snapshots
-│   └── documents/            # CV and supporting files
-└── README.md
+```sh
+python3 -m http.server 8000
 ```
 
----
+The site runs as static HTML, CSS and JavaScript. Its System, Light and Dark settings share the same content. The moving-letter hero respects reduced-motion preferences, and project details open in keyboard-accessible dialogs.
 
-## 🌟 HIGHLIGHTS
+## Edit and build
 
-- 🔭 SVG intro animation with GSAP timing
-- 🎯 Smooth scroll and fade-in transitions
-- 📊 GitHub Contribution Graph
-- 🕒 Real-time digital clock (JS-based)
-- 📩 Contact Form (via Formspree)
-- 📱 100% responsive on all devices
+| File or folder | Purpose |
+| --- | --- |
+| `index.html` | Page content, project cards, case-study templates and contact links |
+| `css/` | Self-hosted font declarations, theme tokens and layout styles |
+| `js/` | Navigation, theme switching, filters, dialogs and motion |
+| `assets/` | Fonts, icons, sharing image and downloadable CV |
+| `manifest.webmanifest` and `sw.js` | App metadata and offline caching |
+| `build.mjs` | Generates the standalone HTML from the modular site |
 
----
+After editing the source, run `npm run build` and commit the regenerated standalone file. GitHub Pages can serve the repository root directly.
 
-## 🛠️ TECH STACK
+## Run the tests
 
-| Frontend | Animation | Hosting | Visuals |
-|----------|-----------|---------|---------|
-| HTML5    | JavaScript | Vercel | Boxicons |
-| CSS3 (Tailwind) | GSAP | GitHub Pages | SVGs |
+With Node.js, npm and Python 3 installed, run the following commands from the repository root.
 
----
-
-## 📄 RESUME
-
-📎 [Download CV (PDF)](assets/documents/Pandari%20Chundru%20CV.pdf)
-
----
-
-## 📬 LET'S CONNECT
-
-<p align="left">
-  💼 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/pandari-chundru-200bb2205" target="_blank">pandari-chundru</a> <br>
-  💻 <strong>GitHub:</strong> <a href="https://github.com/pandarichundru" target="_blank">pandari-chundru</a> <br>
-  ✉️ <strong>Email:</strong> <a href="mailto:pandarichundru@gmail.com">pandarichundru@gmail.com</a> <br>
-  📱 <strong>Phone:</strong> +91 79890 76668
-</p>
-
----
-
-## ⚙️ HOW TO DEPLOY ON VERCEL
-
-```bash
-1. Push this repo to GitHub
-2. Go to https://vercel.com and click "Import Project"
-3. Select your repo and set framework as "Other"
-4. Set `index.html` as entry point
-5. Deploy and GO LIVE 🚀
+```sh
+npm install
+npx playwright install chromium
+npm test
 ```
 
----
-
-## 🎉 Thanks for Visiting!
-
-![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=007ACC&center=true&vCenter=true&width=435&lines=Thanks+for+visiting+👋;Happy+Coding+💻)
+The smoke tests cover navigation, project filters, theme persistence, case-study dialogs, keyboard interaction, mobile touch targets, flashcard placement and the résumé link.
