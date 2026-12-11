@@ -5,9 +5,9 @@
    All values come from tokens.css (spacing, type, radius, shadow, glass).
    ========================================================================== */
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; }
+@layer base { *, *::before, *::after { box-sizing: border-box; margin: 0; } }
 
-html { scroll-behavior: smooth; scroll-padding-top: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 0; overflow-x: clip; }
 
 body {
   background: var(--bg);
@@ -17,21 +17,20 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out);
 }
 body.menu-open { overflow: hidden; }
 
-h1, h2, h3 {
+@layer base { h1, h2, h3 {
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.01;
   letter-spacing: -0.015em;
   text-wrap: balance;
-}
+} }
 p { text-wrap: pretty; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
+@layer base { a { color: inherit; } button { font: inherit; color: inherit; } }
 [hidden] { display: none !important; }
 ::selection { background: var(--acc); color: #14130f; }
 
@@ -568,25 +567,13 @@ body::before {
    ========================================================================== */
 
 #work { position: relative; isolation: isolate; }
-#work::before, .about::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-#work::before {
-  background:
-    radial-gradient(34% 18% at 36% 22%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 100%),
-    radial-gradient(34% 18% at 66% 52%, rgba(91, 80, 232, 0.2), transparent 100%),
-    radial-gradient(34% 18% at 36% 80%, rgba(15, 143, 130, 0.2), transparent 100%);
-}
 
-.projects { position: relative; display: flex; flex-direction: column; gap: var(--space-3); }
+.projects { position: relative; display: flex; flex-direction: column; gap: var(--space-4); }
 
 /* Panel: no blur on the panel itself, so text stays sharp */
 .proj {
   position: relative;
+  scroll-margin-top: 88px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "cat links" "title links" "desc links" "tags links";
@@ -599,8 +586,8 @@ body::before {
   box-shadow: var(--glass-rim), var(--shadow-md);
   transition: box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out);
 }
-.proj:hover, .proj:focus-within {
-  z-index: 2;
+.proj:hover, .proj:focus-within { z-index: 2; }
+.proj:not([data-glass-ready]):hover, .proj:not([data-glass-ready]):focus-within {
   background:
     radial-gradient(420px 180px at var(--lx, 50%) 0%, color-mix(in srgb, var(--ca) 20%, transparent), transparent 75%),
     linear-gradient(135deg, color-mix(in srgb, var(--card) 92%, transparent), color-mix(in srgb, var(--card) 55%, transparent));
@@ -673,6 +660,8 @@ body::before {
 .proj--feature {
   padding: clamp(var(--space-6), 4vw, 52px) clamp(var(--space-5), 3.4vw, 44px);
   row-gap: var(--space-3);
+}
+.proj--feature:not([data-glass-ready]) {
   background:
     radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, var(--acc) 26%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--card) 86%, transparent), color-mix(in srgb, var(--card) 38%, transparent) 60%, color-mix(in srgb, var(--acc) 12%, transparent));
@@ -730,8 +719,9 @@ body::before {
     grid-row: 2 / span 2;
     position: sticky;
     top: calc(var(--nav-h) + var(--space-7));
+    border-radius: var(--radius-card);
   }
-  .dock .thumb { box-shadow: var(--shadow-lg); animation: fc-in 0.22s var(--ease-out); }
+  .dock:not([data-glass-ready]) .thumb { box-shadow: var(--shadow-lg); animation: fc-in 0.22s var(--ease-out); }
 }
 .hover-only { display: none; }
 @media (hover: hover) and (min-width: 1100px) { .hover-only { display: inline; } }
@@ -776,12 +766,6 @@ body::before {
    ========================================================================== */
 
 .about { position: relative; isolation: isolate; background: var(--band); border-block: 1px solid var(--line); }
-.about::before {
-  background:
-    radial-gradient(36% 30% at 18% 24%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 100%),
-    radial-gradient(34% 26% at 84% 62%, rgba(91, 80, 232, 0.14), transparent 100%),
-    radial-gradient(30% 24% at 30% 92%, rgba(15, 143, 130, 0.14), transparent 100%);
-}
 .about .cols { display: grid; grid-template-columns: 1.28fr 1fr; gap: var(--space-5); align-items: stretch; }
 .about .cols > div { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
 
@@ -790,7 +774,7 @@ body::before {
   background: var(--panel-fill);
   box-shadow: var(--glass-rim), var(--shadow-md);
 }
-.about-panel { padding: clamp(var(--space-5), 3vw, var(--space-7)); }
+.about-panel { padding: clamp(var(--space-5), 3vw, var(--space-7)); scroll-margin-top: 88px; }
 .about-intro { flex: 1; }
 .about h2 { margin-bottom: var(--space-4); }
 .about p { color: var(--muted); margin-bottom: var(--space-4); max-width: 50ch; line-height: 1.65; }
@@ -815,7 +799,7 @@ body::before {
 .stats strong { display: block; font: 400 38px / 1 var(--font-serif); color: var(--ink); margin-bottom: var(--space-1); }
 .stats span { display: block; font-size: var(--fs-xs); color: var(--muted); line-height: 1.4; }
 
-.toolkit { flex: 1; padding: clamp(var(--space-5), 3vw, var(--space-7)); justify-content: space-between; gap: var(--space-5); }
+.toolkit { flex: 1; align-self: start; padding: clamp(var(--space-5), 3vw, var(--space-7)); justify-content: space-between; gap: var(--space-5); }
 .skills-h { font: 400 32px / 1.1 var(--font-serif); color: var(--ink); }
 .skill-group h4 { font: 600 13px / 1 var(--font-sans); color: var(--muted); margin-bottom: 10px; }
 .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -855,9 +839,6 @@ body::before {
   align-items: center;
   padding-top: clamp(104px, 12vw, 148px);
   padding-bottom: clamp(var(--space-6), 5vw, 64px);
-  background:
-    radial-gradient(40% 55% at 30% 56%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 70%),
-    radial-gradient(38% 50% at 70% 42%, rgba(91, 80, 232, 0.14), transparent 70%);
 }
 .contact h2 { font-size: var(--fs-display-lg); margin-bottom: var(--space-4); max-width: 16ch; }
 .contact h2 em { color: var(--acc); font-style: italic; }
@@ -1142,28 +1123,12 @@ html[data-tier="low"] .sheet { background: color-mix(in srgb, var(--bg) 97%, tra
     background: var(--glass-fill);
     box-shadow: var(--glass-rim), inset 0 0 0 1px rgb(242 239 232 / 45%), var(--shadow-md);
   }
-  .proj--feature, .proj--feature:is(:hover, :focus-within) {
+  .proj--feature:not([data-glass-ready]), .proj--feature:not([data-glass-ready]):is(:hover, :focus-within) {
     background: radial-gradient(64% 84% at 100% 0%, rgb(255 98 64 / 33%), transparent 78%), var(--panel-fill);
     box-shadow: inset 0 2px 0 var(--feature-edge, transparent), var(--glass-rim), inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 74%, transparent), var(--shadow-md);
   }
-  .proj--feature:is(:hover, :focus-within) {
+  .proj--feature:not([data-glass-ready]):is(:hover, :focus-within) {
     --feature-edge: color-mix(in srgb, var(--acc) 58%, var(--ink));
-  }
-  #work::before {
-    background:
-      radial-gradient(34% 18% at 36% 22%, color-mix(in srgb, var(--acc) 28%, transparent), transparent 100%),
-      radial-gradient(34% 18% at 66% 52%, rgba(91, 80, 232, 0.26), transparent 100%),
-      radial-gradient(34% 18% at 36% 80%, rgba(15, 143, 130, 0.26), transparent 100%);
-  }
-  .about::before {
-    background:
-      radial-gradient(36% 30% at 18% 24%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 100%),
-      radial-gradient(34% 26% at 84% 62%, rgba(91, 80, 232, 0.20), transparent 100%),
-      radial-gradient(30% 24% at 30% 92%, rgba(15, 143, 130, 0.20), transparent 100%);
-  }
-  .contact {
-    background: radial-gradient(40% 55% at 30% 56%, rgb(255 98 64 / 22%), transparent 74%),
-      radial-gradient(38% 50% at 70% 42%, rgb(91 80 232 / 20%), transparent 74%);
   }
   .hero::after {
     background:
@@ -1200,7 +1165,7 @@ html[data-tier="low"] .sheet { background: color-mix(in srgb, var(--bg) 97%, tra
   .nav a.on, .seg input:checked + span { color: HighlightText; }
   .proj, .case, .about-panel, .toolkit, .contact-field { border: 1px solid CanvasText; }
   .btn.solid { border: 1px solid ButtonText; }
-  .cursor, body::before { display: none; }
+  .cursor, body::before { display: none !important; }
 }
 
 /* ==========================================================================

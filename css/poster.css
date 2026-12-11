@@ -1,0 +1,6 @@
+@media screen {
+  #nav.glass { background:color-mix(in srgb,var(--bg) 30%,transparent); box-shadow:inset 1px 1px 1px #ffffffba,inset -1px -1px 1px #514c4238,0 6px 20px #221d1217; }
+  .projects .proj { background-color:var(--card); }
+  .proj p { background-color:var(--card); }
+  .project-plate { display:block; width:100%; height:clamp(86px,9vw,140px); object-fit:contain; background:#f4f1e9; border-radius:6px; }
+}

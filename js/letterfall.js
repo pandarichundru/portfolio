@@ -78,6 +78,7 @@
     let engine = null;
     let ctx2d = null;
     let yaw = 0.62;
+    let spinGain = 1;
     let pitch = 0.6;
     let inertiaYaw = 0;
     let inertiaPitch = 0;
@@ -590,7 +591,7 @@
       smoothMouseY += (targetMouseY - smoothMouseY) * blend;
 
       if (!dragging) {
-        yaw += (inertiaYaw * dt) / 16 + dt * 0.000065;
+        yaw += (inertiaYaw * dt) / 16 + dt * 0.000065 * spinGain;
         pitch = Motion.clamp(pitch + (inertiaPitch * dt) / 16, 0.22, 1.18);
         const decay = Math.pow(0.935, dt / 16);
         inertiaYaw *= decay;
@@ -702,6 +703,8 @@
       get cellCount() { return cells.length; },
       get yaw() { return yaw; },
       get pitch() { return pitch; },
+      get spin() { return spinGain; },
+      set spin(v) { spinGain = Math.max(0, Number(v) || 0); },
     };
   }
 

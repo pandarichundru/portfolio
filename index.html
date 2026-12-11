@@ -18,12 +18,15 @@
   <meta name="twitter:title" content="Pandari Chundru — Data, Application Support &amp; AI">
   <meta name="twitter:image" content="assets/og.png">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Pandari Chundru","jobTitle":"Data, application support and AI evaluation","description":"Works across data, enterprise application support and AI model evaluation with SQL and Python.","knowsAbout":["SQL","Python","Application support","Enterprise applications","LLM evaluation","Code review"],"sameAs":["https://github.com/pandarichundru"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Pandari Chundru","jobTitle":"Data, application support and AI evaluation","description":"MSc Computer Science graduate working across HxGN EAM application support, SQL Server, Apache Spark, AWS, deep learning, and AI model evaluation.","knowsAbout":["SQL","Python","HxGN EAM","Apache Spark","AWS","Application support","Deep learning","LLM evaluation","Code review"],"sameAs":["https://github.com/pandarichundru","https://www.linkedin.com/in/pandari-sainath-chundru-200bb2205/"]}
   </script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-400.woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -37,6 +40,8 @@
       } catch (_) {}
     })();
   </script>
+  <link id="liquid-glass-css" rel="stylesheet" href="css/liquid-glass.css">
+<link rel="stylesheet" href="css/poster.css">
 </head>
 <body>
   <a class="skip" href="#work">Skip to selected work</a>
@@ -113,6 +118,7 @@
           <span class="rocker" aria-hidden="true"></span>
           <span>Motion</span>
         </label>
+        <span class="gl-slot" id="gl-motion"></span>
       </div>
     </header>
 
@@ -122,7 +128,7 @@
         <div>
           <div class="eyebrow work-kicker">Selected work</div>
           <h2>Work &amp; interests.</h2>
-          <p class="work-intro">One public project, plus the kinds of problems I work on every day. Concept rows are illustrations, not client work. <span class="hover-only">Hover or focus a row to preview it.</span></p>
+          <p class="work-intro">Public work, hands-on engineering experience, and technical projects across data, applications, and AI. <span class="hover-only">Hover or focus a row to preview it.</span></p>
         </div>
 
         <div class="seg glass" id="filterSeg" role="radiogroup" aria-label="Filter projects" style="--n:4">
@@ -132,17 +138,22 @@
           <label><input type="radio" name="filter" value="support"><span>Support</span></label>
           <label><input type="radio" name="filter" value="ai"><span>AI</span></label>
         </div>
+        <div class="gl-slot" id="gl-filter"></div>
+      </div>
+
+      <div class="work-tools" role="group" aria-label="Find and sort work">
+        <div class="gl-slot" id="gl-worktools"></div>
       </div>
 
       <div class="projects" id="projects">
         <!-- 01: EAM Academy (Public Project) -->
         <article class="proj proj--feature" data-cat="data" style="--c1:#ff5a36;--c2:#ffb703">
-          <div class="thumb" aria-hidden="true">
+          <div class="thumb" aria-hidden="true"><img class="project-plate" src="assets/pump.svg" alt="" width="160" height="84">
             <div class="fc-head"><strong>EAM Academy curriculum</strong><span>Public project</span></div>
             <pre class="fc-code">SELECT asset_id FROM eam;</pre><ol class="fc-list"><li><em>Learn</em><span>Assets, EAM and orders</span></li><li><em>Practise</em><span>SQL playground</span></li></ol>
           </div>
           <div class="meta">
-            <div class="cat"><span class="live-badge">Live project</span> Data</div>
+            <div class="cat"><span class="live-badge">Live project</span><span class="gl-slot" id="gl-live"></span><span class="gl-only"> Public project ·</span> Data</div>
             <h3>
               <a href="https://pandarichundru.github.io/eam-academy/" target="_blank" rel="noopener" aria-label="Open EAM Academy">
                 EAM Academy <span class="link-arrow" aria-hidden="true">↗</span>
@@ -159,93 +170,91 @@
           <template class="case-tpl" data-kind="Public project · Data" data-title="EAM Academy" data-link="https://pandarichundru.github.io/eam-academy/" data-link-label="Open EAM Academy"><p data-h="The problem">Enterprise asset management and SQL are hard to learn without a safe place to practise on realistic concepts.</p><p data-h="Approach">A learning site that pairs short lessons on enterprise applications and database concepts with a hands-on SQL playground, so each idea can be tried straight away.</p><ul data-h="Tools" class="case-tools"><li>SQL</li><li>Learning platform</li><li>GitHub Pages</li></ul></template>
         </article>
 
-        <!-- 02: Application Support (Conceptual) -->
+        <!-- 02: HxGN EAM & Application Support -->
         <article class="proj" data-cat="support" style="--c1:#4b3fe0;--c2:#8f7bff">
-          <div class="thumb" aria-hidden="true">
-            <div class="fc-head"><strong>Troubleshooting flow</strong><span>Concept</span></div>
-            <ol class="fc-list"><li><em>Observe</em><span>Watch the behaviour</span></li><li><em>Isolate</em><span>Find the failing step</span></li><li><em>Verify</em><span>Check against the workflow</span></li><li><em>Resolve</em><span>Fix and record it</span></li></ol>
+          <div class="thumb" aria-hidden="true"><img class="project-plate" src="assets/support.svg" alt="" width="160" height="84">
+            <div class="fc-head"><strong>HxGN EAM &amp; SQL Server</strong><span>Experience</span></div>
+            <ol class="fc-list"><li><em>Observe</em><span>Isolate module symptom</span></li><li><em>Trace</em><span>Query SQL Server tables</span></li><li><em>Verify</em><span>Check EAM business logic</span></li><li><em>Resolve</em><span>Document fix &amp; workflow</span></li></ol>
           </div>
           <div class="meta">
-            <div class="cat">Focus · Applications</div>
-            <h3>Application support</h3>
-            <p>Investigating application behaviour, troubleshooting issues and validating workflows.</p>
-            <div class="project-tags"><span>Troubleshooting</span><span>Workflows</span></div>
+            <div class="cat">Experience · Enterprise EAM</div>
+            <h3>Application support &amp; HxGN EAM</h3>
+            <p>Investigating HxGN EAM module behaviour, writing SQL Server queries to trace transaction data, and validating workflows.</p>
+            <div class="project-tags"><span>HxGN EAM</span><span>SQL Server</span><span>Workflow validation</span></div>
             <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
-          <template class="case-tpl" data-kind="Concept · Applications" data-title="Application support"><p data-h="The problem">Application issues usually arrive as symptoms, not causes.</p><p data-h="Approach">Observe the behaviour, isolate the step that fails, verify the fix against the workflow, then resolve and record what happened.</p><ul data-h="Tools" class="case-tools"><li>Troubleshooting</li><li>Workflows</li></ul></template>
+          <template class="case-tpl" data-kind="Experience · Enterprise EAM" data-title="Application support &amp; HxGN EAM"><p data-h="Role &amp; focus">Working across HxGN EAM core functionalities as an Associate Consultant, pairing business process knowledge with direct database investigation.</p><p data-h="Approach">Trace transactions across SQL Server tables, inspect relationships and configurations against workflow expectations, and document root-cause resolutions cleanly.</p><ul data-h="Credentials &amp; stack" class="case-tools"><li>HxGN EAM</li><li>SQL Server</li><li>Hexagon Navigation Certified</li></ul></template>
         </article>
 
-        <!-- 03: AI Model Evaluation (Conceptual) -->
+        <!-- 03: AI Model Evaluation (Outlier) -->
         <article class="proj" data-cat="ai" style="--c1:#2ec4b6;--c2:#1b4965">
-          <div class="thumb" aria-hidden="true">
-            <div class="fc-head"><strong>Response evaluation</strong><span>Concept</span></div>
-            <ol class="fc-list"><li><em>Prompt</em><span>Python and SQL task</span></li><li><em>Compare</em><span>Response A against Response B</span></li><li><em>Rank</em><span>Choose the stronger answer</span></li><li><em>Explain</em><span>Say what to fix and why</span></li></ol>
+          <div class="thumb" aria-hidden="true"><img class="project-plate" src="assets/evaluation.svg" alt="" width="160" height="84">
+            <div class="fc-head"><strong>Code &amp; response evaluation</strong><span>Experience</span></div>
+            <ol class="fc-list"><li><em>Review</em><span>Audit Python &amp; SQL logic</span></li><li><em>Compare</em><span>Evaluate model candidates</span></li><li><em>Rank</em><span>Score guideline adherence</span></li><li><em>Explain</em><span>Write actionable fixes</span></li></ol>
           </div>
           <div class="meta">
             <div class="cat">Experience · AI</div>
             <h3>AI model evaluation</h3>
-            <p>Reviewing AI-generated Python and SQL code, ranking responses and explaining corrections.</p>
+            <p>Evaluating AI-generated Python and SQL code against quality benchmarks, ranking responses, and writing technical corrections.</p>
             <div class="project-tags"><span>Python</span><span>SQL</span><span>Response ranking</span></div>
             <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
-          <template class="case-tpl" data-kind="Experience · AI" data-title="AI model evaluation"><p data-h="The problem">AI-generated code can look right and still be wrong.</p><p data-h="Approach">Review Python and SQL responses against the prompt, rank them, and write feedback that explains what to correct and why.</p><ul data-h="Tools" class="case-tools"><li>Python</li><li>SQL</li><li>Response ranking</li></ul></template>
+          <template class="case-tpl" data-kind="Experience · AI" data-title="AI model evaluation"><p data-h="The challenge">Model outputs often look syntactically convincing while hiding subtle logic, edge-case, or SQL join bugs.</p><p data-h="Approach">Verify Python and SQL solutions directly against test cases and rubric guidelines, rank competing responses, and write clear corrective feedback for model training.</p><ul data-h="Tools" class="case-tools"><li>Python</li><li>SQL</li><li>Code review</li><li>Response ranking</li></ul></template>
         </article>
 
-        <!-- 04: SQL & Databases (Conceptual) -->
-        <article class="proj" data-cat="data" style="--c1:#3a1a10;--c2:#ff5a36">
-          <div class="thumb" aria-hidden="true">
-            <div class="fc-head"><strong>Relational query</strong><span>Concept</span></div>
-            <pre class="fc-code">SELECT r.id, s.status
-FROM records r
-JOIN states s ON s.id = r.state_id
-WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match what the data should say</span></li></ol>
-          </div>
-          <div class="meta">
-            <div class="cat">Focus · Data</div>
-            <h3>SQL &amp; databases</h3>
-            <p>Exploring relational data, query logic, database structures and practical problem solving.</p>
-            <div class="project-tags"><span>Query logic</span><span>Relational data</span></div>
-            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
-          </div>
-          <template class="case-tpl" data-kind="Concept · Data" data-title="SQL &amp; databases"><p data-h="The problem">A query that runs is not always a query that answers the question.</p><p data-h="Approach">Reason through joins, filters and table structure, then check the returned rows against what the data should say.</p><ul data-h="Tools" class="case-tools"><li>Query logic</li><li>Relational data</li></ul></template>
-        </article>
-
-        <!-- 05: Testing & Validation (Conceptual) -->
-        <article class="proj" data-cat="support" style="--c1:#2d2a86;--c2:#6c63ff">
-          <div class="thumb" aria-hidden="true">
-            <div class="fc-head"><strong>Edge-case checklist</strong><span>Concept</span></div>
-            <ol class="fc-list"><li><em>Expected</em><span>Normal behaviour passes</span></li><li><em>Boundary</em><span>Limits and null values</span></li><li><em>Document</em><span>Findings others can reproduce</span></li></ol>
-          </div>
-          <div class="meta">
-            <div class="cat">Focus · Applications</div>
-            <h3>Testing &amp; validation</h3>
-            <p>Checking expected behaviour, documenting findings and communicating technical issues clearly.</p>
-            <div class="project-tags"><span>Testing</span><span>Documentation</span></div>
-            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
-          </div>
-          <template class="case-tpl" data-kind="Concept · Applications" data-title="Testing &amp; validation"><p data-h="The problem">Technical issues are hard to act on when reports are vague.</p><p data-h="Approach">Check expected behaviour first, then boundary and null cases, and document findings so someone else can reproduce them.</p><ul data-h="Tools" class="case-tools"><li>Testing</li><li>Documentation</li></ul></template>
-        </article>
-
-        <!-- 06: Python & AI Reasoning (Conceptual) -->
+        <!-- 04: MRI Brain Tumour Classification (Deep Learning Project) -->
         <article class="proj" data-cat="ai" style="--c1:#0f766e;--c2:#5fd6c8">
-          <div class="thumb" aria-hidden="true">
-            <div class="fc-head"><strong>Reasoning trace</strong><span>Concept</span></div>
-            <pre class="fc-code">def audit(answer, cases):
-    trace = verify(answer, cases)
-    return explain(trace)</pre><ol class="fc-list"><li><em>Inspect</em><span>Read the code</span></li><li><em>Trace</em><span>Follow it through test cases</span></li><li><em>Explain</em><span>Describe the error and fix</span></li></ol>
+          <div class="thumb" aria-hidden="true"><img class="project-plate" src="assets/mri.svg" alt="" width="160" height="84">
+            <div class="fc-head"><strong>Deep learning benchmark</strong><span>ML project</span></div>
+            <ol class="fc-list"><li><em>EfficientNetB0</em><span>&gt;95% test accuracy (selected)</span></li><li><em>Custom CNN</em><span>~93% baseline accuracy</span></li><li><em>MLPClassifier</em><span>~85% baseline comparison</span></li></ol>
           </div>
           <div class="meta">
-            <div class="cat">Focus · AI &amp; code</div>
-            <h3>Python &amp; AI reasoning</h3>
-            <p>Examining code correctness, identifying errors and improving explanations through evaluation.</p>
-            <div class="project-tags"><span>Code review</span><span>Reasoning</span></div>
+            <div class="cat">Project · Deep learning</div>
+            <h3>MRI brain tumour classification</h3>
+            <p>Built an EfficientNetB0 transfer learning classifier achieving over 95% accuracy on brain MRI images, benchmarked against custom CNN and MLP models.</p>
+            <div class="project-tags"><span>Python</span><span>EfficientNetB0</span><span>CNN &amp; ML</span></div>
             <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
-          <template class="case-tpl" data-kind="Concept · AI and code" data-title="Python &amp; AI reasoning"><p data-h="The problem">Explanations of code often skip why it fails.</p><p data-h="Approach">Inspect the code, trace its logic against test cases, and explain the error and the fix in plain language.</p><ul data-h="Tools" class="case-tools"><li>Code review</li><li>Reasoning</li></ul></template>
+          <template class="case-tpl" data-kind="Project · Deep learning" data-title="MRI brain tumour classification"><p data-h="Objective">Classify patient MRI scans accurately into tumour categories using transfer learning and comparative model selection.</p><p data-h="Methodology">Trained an EfficientNetB0 model (>95% accuracy) and benchmarked it against a custom CNN (~93%) and MLPClassifier (~85%) to pick the strongest model for generalisation.</p><ul data-h="Stack" class="case-tools"><li>Python</li><li>EfficientNetB0</li><li>Deep Learning</li><li>CNN</li></ul></template>
+        </article>
+
+        <!-- 05: Big Data Web Log Analytics (Spark Project) -->
+        <article class="proj" data-cat="data" style="--c1:#3a1a10;--c2:#ff5a36">
+          <div class="thumb" aria-hidden="true"><img class="project-plate" src="assets/spark.svg" alt="" width="160" height="84">
+            <div class="fc-head"><strong>Spark log pipeline</strong><span>Data project</span></div>
+            <pre class="fc-code">SELECT status, COUNT(*) AS hits
+FROM web_logs
+GROUP BY status
+ORDER BY hits DESC;</pre><ol class="fc-list"><li><em>Output</em><span>Cleaned DataFrames &amp; trend charts</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat">Project · Data engineering</div>
+            <h3>Big data log analytics</h3>
+            <p>Processed large-scale unstructured web logs with Apache Spark DataFrames, Spark SQL aggregations, and Python visualisations.</p>
+            <div class="project-tags"><span>Apache Spark</span><span>Spark SQL</span><span>Matplotlib &amp; Seaborn</span></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
+          </div>
+          <template class="case-tpl" data-kind="Project · Data engineering" data-title="Big data log analytics"><p data-h="Problem">Raw unstructured server logs contain valuable traffic and error patterns that are slow to parse manually.</p><p data-h="Pipeline">Structured large log volumes into Apache Spark DataFrames, authored Spark SQL analytical queries, and visualised usage trends with Matplotlib and Seaborn.</p><ul data-h="Stack" class="case-tools"><li>Apache Spark</li><li>Spark SQL</li><li>Python</li><li>Matplotlib &amp; Seaborn</li></ul></template>
+        </article>
+
+        <!-- 06: AWS Cloud Movie Streaming Platform -->
+        <article class="proj" data-cat="support" style="--c1:#2d2a86;--c2:#6c63ff">
+          <div class="thumb" aria-hidden="true"><img class="project-plate" src="assets/network.svg" alt="" width="160" height="84">
+            <div class="fc-head"><strong>AWS architecture</strong><span>Cloud project</span></div>
+            <ol class="fc-list"><li><em>Compute</em><span>EC2 &amp; API Gateway REST APIs</span></li><li><em>Storage</em><span>S3 media assets &amp; RDS</span></li><li><em>Delivery</em><span>CloudFront edge caching</span></li></ol>
+          </div>
+          <div class="meta">
+            <div class="cat">Project · Cloud infrastructure</div>
+            <h3>AWS cloud streaming platform</h3>
+            <p>Architected a scalable media streaming application using AWS EC2, S3, RDS, CloudFront edge delivery, and API Gateway REST APIs.</p>
+            <div class="project-tags"><span>AWS EC2 &amp; S3</span><span>RDS &amp; CloudFront</span><span>API Gateway</span></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
+          </div>
+          <template class="case-tpl" data-kind="Project · Cloud infrastructure" data-title="AWS cloud streaming platform"><p data-h="Goal">Design a responsive, cost-effective cloud backend capable of reliably serving streaming media and metadata.</p><p data-h="Architecture">Paired EC2 compute with S3 object storage, relational RDS persistence, CloudFront global content delivery, and secured API Gateway endpoints.</p><ul data-h="AWS services" class="case-tools"><li>AWS EC2 &amp; S3</li><li>RDS</li><li>CloudFront</li><li>API Gateway</li></ul></template>
         </article>
       </div>
 
-      <p class="sample" id="projectCount" role="status" aria-live="polite">6 entries · Public work, experience and areas of focus. Illustrations are conceptual.</p>
+      <p class="sample" id="projectCount" role="status" aria-live="polite">6 entries · Public work, experience, and technical projects.</p>
     </section>
 
     <!-- ABOUT -->
@@ -253,29 +262,33 @@ WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match 
       <div class="wrap cols">
         <div>
           <div class="about-panel about-intro">
-          <div class="eyebrow about-kicker">Background</div>
-          <h2>A little about me.</h2>
-          <p>I'm interested in the space between data, enterprise applications and artificial intelligence. I enjoy understanding how systems work, investigating issues and making technical information easier to understand.</p>
-          <p>My experience includes application support and AI model evaluation, with Python and SQL code review, response ranking and written feedback. I also build educational tools for practical learning.</p>
+            <div class="eyebrow about-kicker">Background</div>
+            <h2>A little about me.</h2>
+            <p>I'm a Computer Science postgraduate (MSc, University of East London) working at the intersection of data, enterprise applications, and artificial intelligence.</p>
+            <p>My experience covers HxGN EAM application support with SQL Server troubleshooting alongside AI model evaluation, reviewing Python and SQL code against quality benchmarks. I also build practical educational tools like EAM Academy.</p>
+            <div class="gl-slot gl-about-pop" id="gl-howi"></div>
           </div>
-          <p class="now"><strong>Right now:</strong> growing EAM Academy and reviewing AI-generated Python and SQL.</p>
+          <p class="now"><strong>Right now:</strong> growing EAM Academy, working with HxGN EAM &amp; SQL Server, and evaluating AI-generated code.</p>
           <div class="stats">
             <div><strong>SQL</strong><span>data &amp; databases</span></div>
             <div><strong>AI</strong><span>model evaluation</span></div>
             <div><strong>EAM</strong><span>enterprise applications</span></div>
           </div>
+          <div class="gl-slot gl-block" id="gl-stats"></div>
         </div>
         <div class="toolkit">
           <h3 class="skills-h">Toolkit</h3>
-          <div class="skill-group"><h4>Data</h4><ul class="skills"><li>SQL</li><li>Python</li><li>Relational databases</li></ul></div>
-          <div class="skill-group"><h4>Applications</h4><ul class="skills"><li>Application support</li><li>Enterprise applications</li><li>Troubleshooting</li><li>Workflow validation</li><li>Technical documentation</li></ul></div>
-          <div class="skill-group"><h4>AI</h4><ul class="skills"><li>LLM evaluation</li><li>Code review</li><li>Response ranking</li><li>AI training</li></ul></div>
+          <div class="skill-group"><h4>Data</h4><ul class="skills"><li>SQL</li><li>SQL Server</li><li>Python</li><li>Apache Spark</li><li>Spark SQL</li><li>NumPy &amp; Pandas</li></ul></div>
+          <div class="skill-group"><h4>Applications</h4><ul class="skills"><li>HxGN EAM</li><li>Application support</li><li>Troubleshooting</li><li>Workflow validation</li><li>Technical documentation</li></ul></div>
+          <div class="skill-group"><h4>AI &amp; ML</h4><ul class="skills"><li>LLM evaluation</li><li>Code review</li><li>Response ranking</li><li>Deep learning (EfficientNetB0)</li></ul></div>
+          <div class="skill-group"><h4>Cloud &amp; certifications</h4><ul class="skills"><li>AWS Cloud Practitioner</li><li>Databricks Data Engineering</li><li>Hexagon Navigation</li><li>EC2, S3, RDS &amp; CloudFront</li></ul></div>
+          <div class="gl-slot gl-block" id="gl-toolkit"></div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="wrap contact" id="contact" tabindex="-1" data-email="" data-linkedin="https://www.linkedin.com/in/pandari-sainath-chundru-200bb2205/" data-resume="assets/Pandari_Chundru_CV.pdf">
+    <section class="wrap contact" id="contact" tabindex="-1" data-email="pandarichundru@gmail.com" data-linkedin="https://www.linkedin.com/in/pandari-sainath-chundru-200bb2205/" data-resume="assets/Pandari_Chundru_CV.pdf">
       <div class="eyebrow contact-kicker">Connect</div>
       <h2>Let's make something <em>useful.</em></h2>
       <p>Explore my public work and connect through GitHub. I am interested in data, application support and AI opportunities.</p>
@@ -284,7 +297,9 @@ WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match 
         <button class="btn solid ghost" id="copyBtn" type="button" data-copy="https://github.com/pandarichundru" data-magnetic>
           <span class="btn-label">Copy link</span>
         </button>
+        <span class="gl-slot" id="gl-copy"></span>
       </div>
+      <div class="gl-slot gl-block" id="gl-contact"></div>
       <div class="contact-actions">
         <a class="btn solid" href="https://github.com/pandarichundru" target="_blank" rel="noopener" data-magnetic>
           <span class="btn-label">Open GitHub</span>
@@ -292,7 +307,7 @@ WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match 
         </a>
         <a class="btn glass" id="mailBtn" href="#" hidden data-magnetic><span class="btn-label">Email me</span></a>
         <a class="btn glass" id="linkedinBtn" href="#" hidden data-magnetic><span class="btn-label">LinkedIn</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-        <a class="btn glass" id="resumeBtn" href="#" hidden data-magnetic><span class="btn-label">Résumé (PDF)</span></a>
+        <a class="btn glass" id="resumeBtn" download="Pandari_Chundru_CV.pdf" href="#" hidden data-magnetic><span class="btn-label">Résumé (PDF)</span></a>
       </div>
       <div class="status" id="copyStatus" role="status" aria-live="polite"></div>
     </section>
@@ -307,8 +322,14 @@ WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match 
       <label><input type="radio" name="theme" value="light"><span>Light</span></label>
       <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
     </div>
+    <div class="gl-slot" id="gl-theme"></div>
     <details class="credits">
       <summary>Interaction inspiration</summary>
+      <p>
+        The glass controls are <a href="https://liquidglass.onemorethink.dev/docs" target="_blank" rel="noopener">Liquid Glass UI</a> (MIT):
+        buttons, action button, tabs, badge, slide to confirm, card, button group, slider, switch, checkbox, select,
+        dropdown menu, popover, menu, search, input, dialog, accordion, toast, date reel and the theme sweep.
+      </p>
       <p>
         Original implementations inspired by
         <a href="https://codepen.io/Petr-Knoll/pen/QwWLZdx" target="_blank" rel="noopener">Glass Button</a>,
@@ -330,6 +351,7 @@ WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match 
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Core Motion, Physics Glass, Canvas & Portfolio Scripts -->
   <script defer src="js/motion.js"></script>
   <script defer src="js/glass.js"></script>
   <script defer src="js/navigation.js"></script>
@@ -337,6 +359,7 @@ WHERE r.active = 1;</pre><ol class="fc-list"><li><em>Check</em><span>Rows match 
   <script defer src="js/letterfall.js"></script>
   <script defer src="js/projects.js"></script>
   <script defer src="js/app.js"></script>
-<script defer src="js/lens.js"></script>
+  <script defer src="js/cursor-lens.js"></script>
+  <script defer src="js/liquid-glass-ui.js"></script>
 </body>
 </html>

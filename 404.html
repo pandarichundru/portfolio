@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — Pandari Chundru</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('pc-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    .nf-main { min-height: 100svh; display: grid; place-items: center; padding: var(--space-6) var(--gutter); }
+    .nf-card { max-width: 520px; width: 100%; padding: clamp(var(--space-6), 4vw, var(--space-7)); border-radius: var(--radius-card); background: var(--glass-fill); box-shadow: var(--glass-rim), var(--shadow-lg); text-align: center; }
+    .nf-code { display: inline-block; font: 600 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-text); padding: 6px 12px; border-radius: var(--radius-pill); background: var(--acc-soft); margin-bottom: var(--space-4); }
+    .nf-card h1 { font-size: clamp(44px, 7vw, 68px); margin-bottom: var(--space-3); }
+    .nf-card p { color: var(--muted); margin: 0 auto var(--space-5); max-width: 38ch; }
+  </style>
+</head>
+<body>
+  <main class="nf-main">
+    <div class="nf-card">
+      <span class="nf-code">404</span>
+      <h1>Page not found.</h1>
+      <p>The link may have moved or no longer exists. Return to the portfolio home page.</p>
+      <a class="btn solid" href="index.html">
+        <span class="btn-label">Back to portfolio</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

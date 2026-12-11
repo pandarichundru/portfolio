@@ -29,7 +29,7 @@
   --band: #e9e5db;
   --card: #fffdf8;
   --ink: #14130f;
-  --muted: #57534a;
+  --muted: #444038;
   --mut: var(--muted);
   --line: rgba(20, 19, 15, 0.14);
   --line-strong: rgba(20, 19, 15, 0.24);
@@ -155,7 +155,7 @@
   --band: #141419;
   --card: #1c1c24;
   --ink: #f2efe8;
-  --muted: #cfccd4;
+  --muted: #ddd9e2;
   --mut: var(--muted);
   --line: rgb(242 239 232 / 20%);
   --line-strong: rgb(242 239 232 / 34%);
@@ -195,7 +195,7 @@
     --band: #141419;
     --card: #1c1c24;
     --ink: #f2efe8;
-    --muted: #cfccd4;
+    --muted: #ddd9e2;
     --mut: var(--muted);
     --line: rgb(242 239 232 / 20%);
     --line-strong: rgb(242 239 232 / 34%);

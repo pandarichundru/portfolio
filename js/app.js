@@ -43,7 +43,10 @@
 
     function applyTheme(mode) {
       const commit = () => setThemeAttr(mode);
-      if (!Motion.reduce && document.startViewTransition) {
+      const G = window.PortfolioGlass;
+      if (G && G.ready && !Motion.reduce && G.turnTheme(mode, commit)) {
+        /* the kit's sweep turns the page and calls commit behind the band */
+      } else if (!Motion.reduce && document.startViewTransition) {
         document.startViewTransition(commit);
       } else {
         commit();
@@ -59,6 +62,7 @@
   /* ---------- Glass toast ---------- */
   let toastTimer = 0;
   function toast(msg) {
+    if (window.PortfolioGlass && window.PortfolioGlass.ready) { window.PortfolioGlass.toast(msg); return; }
     const t = document.getElementById('toast');
     if (!t) return;
     clearTimeout(toastTimer);

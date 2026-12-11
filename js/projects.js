@@ -200,6 +200,7 @@
     function clearInlineCardMotion(card) {
       card.getAnimations().forEach((a) => a.cancel());
       card.classList.remove('is-exiting');
+      card.removeAttribute('data-glass-skip');
       card.style.position = '';
       card.style.left = '';
       card.style.top = '';
@@ -271,6 +272,7 @@
           const oldR = beforeRects.get(c);
           c.hidden = false;
           c.classList.add('is-exiting');
+          c.setAttribute('data-glass-skip', '');
           c.style.position = 'absolute';
           c.style.left = `${oldR.left - gridRectAfter.left}px`;
           c.style.top = `${oldR.top - gridRectAfter.top}px`;
@@ -310,6 +312,14 @@
           }
         }
 
+        // Refresh WebGL glass backdrop snapshots after FLIP settles
+        setTimeout(() => {
+          if (seq !== filterSeq) return;
+          for (const c of cards) {
+            if (!c.hidden) c.dispatchEvent(new Event('glass-measure'));
+          }
+        }, 500);
+
         // Staggered entrance for newly appearing cards
         entering.forEach((c, idx) => {
           c.animate(
@@ -329,7 +339,7 @@
 
       if (countEl) {
         const label = category === 'all' ? '' : ` · Filtered by ${category}`;
-        countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'entry' : 'entries'}${label} · Public work, experience and areas of focus. Illustrations are conceptual.`;
+        countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'entry' : 'entries'}${label} · Public work, experience, and technical projects.`;
       }
     }
 
@@ -347,13 +357,18 @@
       if (!src) return;
       dockCard = card;
       dock.dataset.cat = card.dataset.cat || '';
-      dock.replaceChildren(src.cloneNode(true));
+      const stage = dock.querySelector('.dock-stage') || dock;
+      stage.replaceChildren(src.cloneNode(true));
+      dock.dispatchEvent(new Event('glass-measure'));
     }
     function syncDock() {
       if (dockMQ.matches && work && !dock) {
         dock = document.createElement('aside');
         dock.className = 'dock';
         dock.setAttribute('aria-hidden', 'true');
+        const stage = document.createElement('div');
+        stage.className = 'dock-stage';
+        dock.append(stage);
         work.append(dock);
         setDock(defaultCard());
       }
@@ -396,6 +411,15 @@
         const card = btn.closest('.proj');
         const tpl = card?.querySelector('template.case-tpl');
         if (!tpl) return;
+        if (window.PortfolioGlass && window.PortfolioGlass.ready) {
+          const t = tpl.dataset;
+          window.PortfolioGlass.openCase({
+            cat: card.dataset.cat || '', kind: t.kind, title: t.title,
+            link: t.link, linkLabel: t.linkLabel, outcome: t.outcome,
+            sections: [...tpl.content.children].map((n) => ({ h: n.dataset.h || '', html: n.outerHTML })),
+          });
+          return;
+        }
         dlg.dataset.cat = card.dataset.cat || '';
         opener = btn;
         body.replaceChildren();
