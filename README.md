@@ -1,42 +1,49 @@
-# Pandari-Chundru-Portfolio
+# Pandari Chundru — Portfolio (Liquid Glass)
 
-Pandari Chundru’s personal portfolio covers data analysis, enterprise application support and AI model evaluation. The Work section features EAM Academy, with links to the live project and source code. Visitors can filter the work, open case studies, explore the toolkit and download the résumé.
+Modular static portfolio for **Pandari Chundru — Data, Application Support & AI**.
 
-## Open the portfolio
+## Folder Structure
 
-Open [the portfolio on GitHub Pages](https://pandarichundru.github.io/portfolio/) or download [Pandari-Chundru-Portfolio.html](./Pandari-Chundru-Portfolio.html) and open it locally. The standalone file embeds the styles, scripts, fonts and résumé PDF.
+```text
+pandari-portfolio-liquid-glass/
+├── index.html                        # Semantic HTML entry point, SVG defs, content & script mounts
+├── 404.html                          # Themed 404 fallback page for static hosting
+├── README.md                         # Project documentation
+├── assets/
+│   ├── favicon.svg                   # Light/dark adaptive PC monogram favicon
+│   ├── og.png                        # 1200x630 Open Graph social share preview card
+│   ├── Pandari_Chundru_CV.pdf        # Downloadable PDF résumé
+│   └── fonts/                        # Self-hosted WOFF2 fonts (offline-ready)
+│       ├── inter-400.woff2
+│       ├── inter-500.woff2
+│       ├── inter-600.woff2
+│       ├── inter-700.woff2
+│       ├── instrument-serif-400.woff2
+│       ├── instrument-serif-400-italic.woff2
+│       └── jetbrains-mono-500.woff2
+├── css/
+│   ├── fonts.css                     # @font-face declarations pointing to assets/fonts/
+│   ├── tokens.css                    # Color, glass, rocker, typography & spring tokens
+│   ├── styles.css                    # Layout, glass materials, sections, modals & responsive rules
+│   └── liquid-glass.css              # Liquid Glass UI utility classes & portfolio slot styling
+└── js/
+    ├── motion.js                     # Damped Spring physics, reduced-motion state & burst particles
+    ├── glass.js                      # Snell's Law optical refraction & specular rim lighting
+    ├── navigation.js                 # Gooey Gravity Nav capsule, scroll-spy & fullscreen mobile sheet
+    ├── cursor.js                     # Stretching colour-inverting magnetic cursor
+    ├── cursor-lens.js                # SVG displacement filter for the optical pointer lens
+    ├── letterfall.js                 # WebGL2 instanced glyph terrain engine + Canvas 2D fallback
+    ├── projects.js                   # Segmented sliders, FLIP grid filtering, dock & case modal
+    ├── app.js                        # Coordinator: theme switcher, shortcuts, contact & scroll reveals
+    └── liquid-glass-ui.js            # Liquid Glass UI component runtime & slot mounts
+```
 
-## Run locally
+## Local Preview
 
-From the repository root, run the following command and open **http://localhost:8000**.
+Serve with any static file server (zero build step required):
 
-```sh
+```bash
 python3 -m http.server 8000
 ```
 
-The site runs as static HTML, CSS and JavaScript. Its System, Light and Dark settings share the same content. The moving-letter hero respects reduced-motion preferences, and project details open in keyboard-accessible dialogs.
-
-## Edit and build
-
-| File or folder | Purpose |
-| --- | --- |
-| `index.html` | Page content, project cards, case-study templates and contact links |
-| `css/` | Self-hosted font declarations, theme tokens and layout styles |
-| `js/` | Navigation, theme switching, filters, dialogs and motion |
-| `assets/` | Fonts, icons, sharing image and downloadable CV |
-| `manifest.webmanifest` and `sw.js` | App metadata and offline caching |
-| `build.mjs` | Generates the standalone HTML from the modular site |
-
-After editing the source, run `npm run build` and commit the regenerated standalone file. GitHub Pages can serve the repository root directly.
-
-## Run the tests
-
-With Node.js, npm and Python 3 installed, run the following commands from the repository root.
-
-```sh
-npm install
-npx playwright install chromium
-npm test
-```
-
-The smoke tests cover navigation, project filters, theme persistence, case-study dialogs, keyboard interaction, mobile touch targets, flashcard placement and the résumé link.
+Then open `http://localhost:8000` in your browser. Deploy the directory directly to GitHub Pages, Vercel, Netlify, or Cloudflare Pages.
