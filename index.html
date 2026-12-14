@@ -31,7 +31,7 @@
   <script>
     (() => {
       try {
-        // The Eclipse redesign moved manual choices to ec.theme.
+        // Restore legacy manual choices before first paint.
         const saved = localStorage.getItem('pc-portfolio-theme') || localStorage.getItem('ec.theme');
         if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
@@ -314,16 +314,13 @@ ORDER BY hits DESC;</pre><ol class="fc-list"><li><em>Output</em><span>Cleaned Da
   <!-- FOOTER -->
   <footer>
     <span>© 2026 Pandari Chundru. <span class="kbd-hint">Press <kbd>T</kbd> for theme, <kbd>F</kbd> for filter.</span></span>
-    <div class="theme-controls">
-      <div class="seg glass" id="themeSeg" role="radiogroup" aria-label="Theme" style="--n:3">
-        <i class="ind" aria-hidden="true"></i>
-        <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
-        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
-        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
-      </div>
-      <div class="gl-slot" id="gl-theme"></div>
-      <ec-theme-switch id="themeSwitch"></ec-theme-switch>
+    <div class="seg glass" id="themeSeg" role="radiogroup" aria-label="Theme" style="--n:3">
+      <i class="ind" aria-hidden="true"></i>
+      <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
     </div>
+    <div class="gl-slot" id="gl-theme"></div>
     <details class="credits">
       <summary>Interaction inspiration</summary>
       <p>
@@ -359,7 +356,6 @@ ORDER BY hits DESC;</pre><ol class="fc-list"><li><em>Output</em><span>Cleaned Da
   <script defer src="js/cursor.js"></script>
   <script defer src="js/letterfall.js"></script>
   <script defer src="js/projects.js"></script>
-  <script defer src="assets/eclipse/theme-switch.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/cursor-lens.js"></script>
   <script defer src="js/liquid-glass-ui.js"></script>

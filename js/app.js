@@ -32,9 +32,6 @@
       });
     }
 
-    const system = matchMedia('(prefers-color-scheme: dark)');
-    const palette = (mode) => mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
-    const selected = () => themeSeg.querySelector(':checked').value;
     const initial = root.dataset.theme || 'system';
     themeSeg.querySelector(`input[value="${initial}"]`).checked = true;
     setThemeAttr(initial);
@@ -47,23 +44,9 @@
     }
     if (initial !== 'system') save(initial);
 
-    // Use the same change event as the visible three-way control and T.
-    const syncSwitch = window.PortfolioThemeSwitchInit?.(
-      document.getElementById('themeSwitch'), palette(initial), (mode) => {
-        const radio = themeSeg.querySelector(`input[value="${mode}"]`);
-        if (radio.checked) return;
-        radio.checked = true;
-        radio.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    );
-    system.addEventListener('change', () => {
-      if (selected() === 'system') syncSwitch?.(palette('system'));
-    });
-
     let revision = 0;
     function applyTheme(mode) {
       const request = ++revision;
-      syncSwitch?.(palette(mode));
       save(mode);
       // The glass sweep also calls its callback if it can't start. Only the
       // latest selection may commit, once, even on rapid successive changes.
