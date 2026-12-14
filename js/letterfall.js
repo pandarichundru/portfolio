@@ -481,8 +481,10 @@
       const tier = Motion.getDeviceTier();
       const maxDpr = tier === 'high' ? 1.85 : tier === 'medium' ? 1.5 : 1.25;
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr) * (qualityFactor < 0.75 ? 0.85 : 1);
-      cv.width = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
+      const width = Math.round(W * dpr);
+      const height = Math.round(H * dpr);
+      if (cv.width !== width) cv.width = width;
+      if (cv.height !== height) cv.height = height;
 
       let n = 44;
       if (engine) {
@@ -624,7 +626,7 @@
       prevTime = 0;
       if (!paused && visible && !document.hidden) {
         rafId = requestAnimationFrame(loop);
-      } else {
+      } else if (visible && !document.hidden) {
         paint();
       }
     }
@@ -634,7 +636,14 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureQuiet(); paint(); });
     setTimeout(() => { measureQuiet(); paint(); }, 1200);
 
-    window.addEventListener('resize', resize, { passive: true });
+    let resizeFrame = 0;
+    window.addEventListener('resize', () => {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resize();
+      });
+    }, { passive: true });
     document.addEventListener('visibilitychange', reconcile);
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;

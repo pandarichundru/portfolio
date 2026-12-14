@@ -175,6 +175,7 @@
       if (!burger || !sheet) return;
       updateSheetOrigin();
       burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
       sheet.classList.toggle('open', open);
       document.body.classList.toggle('menu-open', open);
       if (open) sheet.removeAttribute('inert');
@@ -239,13 +240,13 @@
 
     function syncFromScroll(force = false) {
       const heroBar = document.querySelector('.hero-bar');
-      if (heroBar) {
+      if (heroBar && (scrollY <= 110 || heroBar.style.getPropertyValue('--hero-bar-opacity') !== '0.000')) {
         const fade = Motion.clamp(1 - window.scrollY / 110, 0, 1);
         heroBar.style.setProperty('--hero-bar-opacity', fade.toFixed(3));
       }
       if (!force && performance.now() < lockUntil) return;
       const target = resolveSectionFromScroll();
-      activate(target, { particles: false });
+      if (target !== currentId) activate(target, { particles: false });
     }
 
     let scrollPending = false;
@@ -303,6 +304,7 @@
     });
 
     window.addEventListener('popstate', () => {
+      if (document.documentElement.hasAttribute('data-case-open') || location.pathname.startsWith('/work/')) return;
       const hashId = location.hash.slice(1);
       const targetId = SECTION_IDS.includes(hashId) ? hashId : 'top';
       lockUntil = performance.now() + 700;

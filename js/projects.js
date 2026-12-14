@@ -200,6 +200,7 @@
     function clearInlineCardMotion(card) {
       card.getAnimations().forEach((a) => a.cancel());
       card.classList.remove('is-exiting');
+      card.inert = false;
       card.removeAttribute('data-glass-skip');
       card.style.position = '';
       card.style.left = '';
@@ -211,13 +212,43 @@
       card.style.pointerEvents = '';
     }
 
+    const byId = (id) => document.getElementById(id);
+    const tools = document.querySelector('.work-tools');
+    const search = byId('find');
+    const sort = byId('sort');
+    const publicOnly = byId('publicOnly');
+    const toggle = byId('toolsToggle');
+    const reset = byId('resetTools');
+    const summary = byId('activeTools');
+    const results = byId('matches');
+    const titles = new Map(cards.map(c => [c, c.querySelector('.case-tpl').dataset.title]));
+    const searchable = new Map(cards.map(c => [c, c.textContent.toLowerCase().replace(/\s+/g, ' ')]));
+    const categories = ['data', 'ai', 'support'];
+    let visible = cards;
+
     function applyFilter(category) {
+      const query = search.value.trim().toLowerCase();
+      const matches = c => (category === 'all' || c.dataset.cat === category)
+        && (!publicOnly.checked || c.classList.contains('proj--feature'))
+        && searchable.get(c).includes(query);
+      const ordered = [...cards];
+      if (sort.value === 'az') ordered.sort((a, b) => titles.get(a).localeCompare(titles.get(b)));
+      if (sort.value === 'area') ordered.sort((a, b) => categories.indexOf(a.dataset.cat) - categories.indexOf(b.dataset.cat));
+      visible = ordered.filter(matches);
+      const active = [
+        category !== 'all' && filterSeg.querySelector(':checked + span').textContent,
+        query && '“' + search.value.trim() + '”',
+        sort.value !== 'featured' && sort.selectedOptions[0].textContent,
+        publicOnly.checked && 'Public work only',
+      ].filter(Boolean);
+      summary.textContent = active.join(' · ');
+      summary.hidden = reset.hidden = !active.length;
       const seq = ++filterSeq;
       const gridRectBefore = grid.getBoundingClientRect();
       const beforeRects = new Map();
 
+      cards.forEach(clearInlineCardMotion);
       for (const c of cards) {
-        clearInlineCardMotion(c);
         if (!c.hidden) {
           beforeRects.set(c, c.getBoundingClientRect());
         }
@@ -226,12 +257,14 @@
       const exiting = [];
       const staying = [];
       const entering = [];
-      let visibleCount = 0;
+      // Keep keyboard traversal in the same order as the cards.
+      if (ordered.some((c, i) => grid.children[i] !== c)) grid.append(...ordered);
+      grid.getAnimations().forEach(a => a.cancel());
+      grid.style.minHeight = '';
 
       for (const c of cards) {
-        const shouldShow = category === 'all' || c.dataset.cat === category;
+        const shouldShow = visible.includes(c);
         const wasVisible = beforeRects.has(c);
-        if (shouldShow) visibleCount++;
 
         if (wasVisible && shouldShow) staying.push(c);
         else if (!wasVisible && shouldShow) entering.push(c);
@@ -240,21 +273,21 @@
 
       if (Motion.reduce) {
         for (const c of cards) {
-          c.hidden = !(category === 'all' || c.dataset.cat === category);
+          c.hidden = !visible.includes(c);
         }
       } else {
         // Lock grid height from before -> after so page below never jumps abruptly
         const beforeH = gridRectBefore.height;
-        grid.style.minHeight = `${beforeH}px`;
 
         // Set final hidden states for layout calculation
         for (const c of exiting) c.hidden = true;
         for (const c of entering) c.hidden = false;
         for (const c of staying) c.hidden = false;
 
-        // Measure target height
-        grid.style.minHeight = '';
-        const targetH = grid.getBoundingClientRect().height;
+        // Read all final bounds before moving any of the departing cards.
+        const gridRectAfter = grid.getBoundingClientRect();
+        const targetH = gridRectAfter.height;
+        const finalRects = new Map(staying.map(c => [c, c.getBoundingClientRect()]));
         grid.style.minHeight = `${beforeH}px`;
 
         // Animate grid height smoothly
@@ -267,11 +300,11 @@
         };
 
         // Temporarily re-show exiting cards as absolute overlays at their pre-filter coordinates
-        const gridRectAfter = grid.getBoundingClientRect();
         for (const c of exiting) {
           const oldR = beforeRects.get(c);
           c.hidden = false;
           c.classList.add('is-exiting');
+          c.inert = true;
           c.setAttribute('data-glass-skip', '');
           c.style.position = 'absolute';
           c.style.left = `${oldR.left - gridRectAfter.left}px`;
@@ -298,7 +331,7 @@
         // FLIP staying cards smoothly into new positions
         for (const c of staying) {
           const oldR = beforeRects.get(c);
-          const nextR = c.getBoundingClientRect();
+          const nextR = finalRects.get(c);
           const dx = oldR.left - nextR.left;
           const dy = oldR.top - nextR.top;
           if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
@@ -337,10 +370,11 @@
         });
       }
 
-      if (countEl) {
-        const label = category === 'all' ? '' : ` · Filtered by ${category}`;
-        countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'entry' : 'entries'}${label} · Public work, experience, and technical projects.`;
-      }
+      const count = visible.length;
+      countEl.textContent = count
+        ? [count + (count === 1 ? ' entry' : ' entries'), ...active].join(' · ')
+        : 'No projects match. Reset the filters or try another search.';
+      setDock(visible[0]);
     }
 
     /* ---------- Flashcard dock: a sticky preview column that never covers any text ---------- */
@@ -350,15 +384,23 @@
     let dockCard = null;
     let dockTimer = 0;
     let activeFilter = 'all';
-    const defaultCard = () => cards.find((c) => activeFilter === 'all' || c.dataset.cat === activeFilter);
+    const defaultCard = () => visible[0];
     function setDock(card) {
-      if (!dock || !card || dockCard === card) return;
-      const src = card.querySelector('.thumb');
-      if (!src) return;
+      if (!dock) return;
+      dock.hidden = !card;
+      if (!card || dockCard === card) return;
       dockCard = card;
-      dock.dataset.cat = card.dataset.cat || '';
-      const stage = dock.querySelector('.dock-stage') || dock;
-      stage.replaceChildren(src.cloneNode(true));
+      dock.dataset.cat = card.dataset.cat;
+      const stage = dock.querySelector('.dock-stage');
+      const previous = stage.lastElementChild;
+      const next = card.querySelector('.thumb').cloneNode(true);
+      // At most two layers, even while moving quickly through the list.
+      if (previous && !Motion.reduce) {
+        stage.replaceChildren(previous, next);
+        previous.getAnimations().forEach(animation => animation.cancel());
+        previous.animate([{opacity: 1}, {opacity: 0}], {duration: 155}).onfinish = () => previous.remove();
+        next.animate([{opacity: 0}, {opacity: 1}], {duration: 180});
+      } else stage.replaceChildren(next);
       dock.dispatchEvent(new Event('glass-measure'));
     }
     function syncDock() {
@@ -383,79 +425,97 @@
     grid.addEventListener('focusin', previewFrom);
     grid.addEventListener('pointerleave', () => {
       clearTimeout(dockTimer);
-      dockTimer = setTimeout(() => setDock(defaultCard()), 350);
+      dockTimer = setTimeout(() => setDock(grid.querySelector('.proj:focus-within') || defaultCard()), 350);
     });
 
-    initSegmentedControl(filterSeg, (val) => {
-      activeFilter = val;
-      applyFilter(val);
-      setDock(defaultCard());
-    });
-
-    /* ---------- Case-study dialog (native <dialog>: focus trap, Escape, top layer) ---------- */
-    const dlg = document.getElementById('caseDialog');
-    if (!dlg || typeof dlg.showModal !== 'function') {
-      grid.querySelectorAll('.case-btn').forEach((b) => b.remove());
-    } else {
-      const body = dlg.querySelector('.case-body');
-      let opener = null;
-      const el = (tag, cls, text) => {
-        const n = document.createElement(tag);
-        if (cls) n.className = cls;
-        if (text) n.textContent = text;
-        return n;
-      };
-      grid.addEventListener('click', (e) => {
-        const btn = e.target.closest('.case-btn');
-        if (!btn) return;
-        const card = btn.closest('.proj');
-        const tpl = card?.querySelector('template.case-tpl');
-        if (!tpl) return;
-        if (window.PortfolioGlass && window.PortfolioGlass.ready) {
-          const t = tpl.dataset;
-          window.PortfolioGlass.openCase({
-            cat: card.dataset.cat || '', kind: t.kind, title: t.title,
-            link: t.link, linkLabel: t.linkLabel, outcome: t.outcome,
-            sections: [...tpl.content.children].map((n) => ({ h: n.dataset.h || '', html: n.outerHTML })),
-          });
-          return;
-        }
-        dlg.dataset.cat = card.dataset.cat || '';
-        opener = btn;
-        body.replaceChildren();
-        const d = tpl.dataset;
-        const art = card.querySelector('.thumb');
-        if (art) {
-          const wrap = el('div', 'case-art');
-          wrap.append(art.cloneNode(true));
-          body.append(wrap);
-        }
-        body.append(el('p', 'case-kind', d.kind), el('h2', 'case-title', d.title));
-        body.lastChild.id = 'caseTitle';
-        for (const node of tpl.content.children) {
-          const sec = el('section', 'case-sec');
-          sec.append(el('h3', '', node.dataset.h), node.cloneNode(true));
-          body.append(sec);
-        }
-        if (d.outcome) {
-          const sec = el('section', 'case-sec case-result');
-          sec.append(el('h3', '', 'Result'), el('p', '', d.outcome));
-          body.append(sec);
-        }
-        if (d.link) {
-          const a = el('a', 'btn solid case-link');
-          a.href = d.link;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.append(el('span', 'btn-label', d.linkLabel || 'Open project'), el('span', 'btn-arrow', '↗'));
-          body.append(a);
-        }
-        dlg.showModal();
-        dlg.scrollTop = 0;
-      });
-      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-      dlg.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus({ preventScroll: true }); });
+    function refresh() {
+      applyFilter(activeFilter);
+      results.hidden = true;
     }
+    initSegmentedControl(filterSeg, (value) => {
+      activeFilter = value;
+      refresh();
+    });
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      tools.classList.toggle('expanded', open);
+      tools.dispatchEvent(new Event('glass-measure'));
+    });
+    sort.addEventListener('change', refresh);
+    publicOnly.addEventListener('change', refresh);
+    reset.addEventListener('click', () => {
+      sort.value = 'featured';
+      publicOnly.checked = false;
+      search.value = '';
+      const all = filterSeg.querySelector('[value=all]');
+      all.checked = true;
+      all.dispatchEvent(new Event('change', {bubbles: true}));
+      (toggle.offsetWidth ? toggle : search).focus({preventScroll: true});
+    });
+
+    // The same search, sorting and filters work on both rendering paths.
+    const skills = [...document.querySelectorAll('.skill-group li, .credentials li')];
+    const pages = [...document.querySelectorAll('#nav a')];
+    function suggest() {
+      const term = search.value.trim().toLowerCase();
+      results.replaceChildren();
+      const add = (kind, label, action) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = kind + ' · ' + label;
+        button.addEventListener('click', () => {
+          search.focus({preventScroll: true});
+          results.hidden = true;
+          action();
+        });
+        item.append(button);
+        results.append(item);
+      };
+      if (term) {
+        visible.forEach(card => add('Work', titles.get(card), () => card.querySelector('.case-btn').click()));
+        for (const skill of skills) {
+          if (!skill.textContent.toLowerCase().includes(term)) continue;
+          add('Toolkit', skill.textContent, () => {
+            const name = skill.closest('.skill-group')?.querySelector('h4').textContent;
+            if (name) window.dispatchEvent(new CustomEvent('pc-open-skill', {detail: name.toLowerCase()}));
+            const target = name ? byId('toolkit') : skill;
+            byId('toolkit').focus({preventScroll:true});
+            target.scrollIntoView({block: 'center', behavior: Motion.reduce ? 'instant' : 'smooth'});
+          });
+        }
+        pages.filter(a => a.textContent.toLowerCase().includes(term))
+          .forEach(a => add('Page', a.textContent, () => a.click()));
+      }
+      results.hidden = !results.childElementCount;
+    }
+    const finder = search.closest('.finder');
+    search.addEventListener('input', () => { refresh(); suggest(); });
+    search.addEventListener('focus', suggest);
+    finder.addEventListener('focusout', e => {
+      if (!finder.contains(e.relatedTarget)) results.hidden = true;
+    });
+    results.addEventListener('mousedown', e => e.preventDefault());
+    finder.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !results.hidden) {
+        e.preventDefault();
+        search.focus({preventScroll:true});
+        results.hidden = true;
+      } else if (e.key === 'Enter' && e.target === search && !results.hidden) {
+        e.preventDefault();
+        results.querySelector('button').click();
+      } else if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        if (results.hidden) suggest();
+        const options = [search, ...results.querySelectorAll('button')];
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        e.preventDefault();
+        const next = options[(options.indexOf(e.target) + step + options.length) % options.length];
+        next.focus();
+      }
+    });
+
+    window.PortfolioCasesInit(grid, cards);
 
     /* ---------- Pointer-following light on each panel (no tilt, no movement) ---------- */
     if (Motion.fine && !Motion.reduce) {
@@ -463,7 +523,7 @@
         let pending = false;
         let lastX = 0;
         card.addEventListener('pointermove', (e) => {
-          if (e.pointerType === 'touch') return;
+          if (e.pointerType === 'touch' || card.hasAttribute('data-glass-ready')) return;
           lastX = e.clientX;
           if (pending) return;
           pending = true;

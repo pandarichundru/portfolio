@@ -32,9 +32,6 @@
       });
     }
 
-    const system = matchMedia('(prefers-color-scheme: dark)');
-    const palette = (mode) => mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
-    const selected = () => themeSeg.querySelector(':checked').value;
     const initial = root.dataset.theme || 'system';
     themeSeg.querySelector(`input[value="${initial}"]`).checked = true;
     setThemeAttr(initial);
@@ -47,23 +44,9 @@
     }
     if (initial !== 'system') save(initial);
 
-    // Use the same change event as the visible three-way control and T.
-    const syncSwitch = window.PortfolioThemeSwitchInit?.(
-      document.getElementById('themeSwitch'), palette(initial), (mode) => {
-        const radio = themeSeg.querySelector(`input[value="${mode}"]`);
-        if (radio.checked) return;
-        radio.checked = true;
-        radio.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    );
-    system.addEventListener('change', () => {
-      if (selected() === 'system') syncSwitch?.(palette('system'));
-    });
-
     let revision = 0;
     function applyTheme(mode) {
       const request = ++revision;
-      syncSwitch?.(palette(mode));
       save(mode);
       // The glass sweep also calls its callback if it can't start. Only the
       // latest selection may commit, once, even on rapid successive changes.
@@ -109,7 +92,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || e.repeat) return;
       if (e.target.closest && e.target.closest('textarea, select, [contenteditable], input:not([type="radio"]):not([type="checkbox"])')) return;
-      if (document.body.classList.contains('menu-open') || document.querySelector('dialog[open]')) return;
+      if (document.body.classList.contains('menu-open') || document.querySelector('dialog[open], [role=dialog][data-open]')) return;
       const k = e.key.toLowerCase();
       if (k === 't') cycleSeg('themeSeg', 'Theme');
       else if (k === 'f') cycleSeg('filterSeg', 'Filter');
@@ -131,7 +114,54 @@
     };
     wire('mailBtn', email ? `mailto:${email}` : '', false);
     wire('linkedinBtn', linkedin, true);
-    wire('resumeBtn', resume, true);
+    const slider = sec.querySelector('.slide-fallback input');
+    function downloadResume() {
+      if (!resume) return;
+      const link = document.createElement('a');
+      link.href = resume;
+      link.download = '';
+      link.click();
+    }
+    // Firefox can suppress a second change at the same endpoint after a drag.
+    slider.addEventListener('keydown', event => {
+      if (event.key !== 'End' || event.ctrlKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      if (!event.repeat) downloadResume();
+    });
+    slider.addEventListener('change', () => {
+      if (slider.valueAsNumber >= 95) downloadResume();
+      slider.value = '0';
+    });
+
+    const plan = document.getElementById('planDialog');
+    document.getElementById('planBtn').addEventListener('click', () => {
+      plan.showModal();
+      plan.scrollTop = 0;
+    });
+    plan.querySelector('[data-close]').addEventListener('click', () => plan.close());
+    plan.querySelector('form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const values = new FormData(event.currentTarget);
+      const topic = values.get('topic').trim();
+      const when = values.get('when');
+      const time = when && new Date(when).toLocaleString(undefined, {
+        weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short',
+      });
+      const note = `Hi Pandari, I'm ${values.get('name').trim()}. `
+        + (topic ? `I'd like to talk about ${topic}.` : "I'd like to connect.")
+        + (time ? ` Would ${time} work for a conversation?` : '');
+      try {
+        await navigator.clipboard.writeText(note);
+        plan.close();
+        toast('Note copied');
+      } catch {
+        const field = plan.querySelector('textarea');
+        field.hidden = false;
+        field.value = note;
+        field.select();
+        plan.querySelector('[role=status]').textContent = 'Copy blocked. Select and copy the draft.';
+      }
+    });
   }
 
   function initCopyLink() {
@@ -150,7 +180,7 @@
 
       clearTimeout(timer);
       copyBtn.classList.toggle('is-copied', ok);
-      if (labelSpan) labelSpan.textContent = ok ? 'Copied ✓' : 'Copy link';
+      if (labelSpan) labelSpan.textContent = ok ? 'Copied' : 'Copy link';
       copyStatus.textContent = ok
         ? 'GitHub profile link copied to clipboard.'
         : 'Copy blocked here. Select github.com/pandarichundru above instead.';
@@ -168,7 +198,7 @@
     // A view timeline rewinds when scrolling back. Only animate the first
     // entrance from below, leaving content visible even if observation fails.
     const targets = document.querySelectorAll(
-      '.sec-h > div:first-child, .projects > .proj, .about .cols > div, .stats > div, .skills li, .contact h2, .contact p, .contact-field'
+      '.sec-h > div:first-child, .projects > .proj, .about .cols > div, .timeline li, .stats > div, .skills li, .contact h2, .contact p, .contact-field'
     );
     const obs = new IntersectionObserver((entries) => {
       let project = 0;
@@ -207,9 +237,35 @@
     initContact();
     initShortcuts();
     initScrollReveals();
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}), { once: true });
-    }
+    // The terrain already tested WebGL2. Avoid downloading the component
+    // bundle on the Canvas path. Its own entry point mounts exactly once.
+    const ready = () => {
+      const motion = document.querySelector('.motion-control.gl-source');
+      if (motion) motion.inert = true;
+      // The glass accordion visually hides the selected trigger. Keep its
+      // name available in the heading list when its panel is expanded.
+      document.querySelectorAll('#gl-toolkit [data-glass-accordion-heading]').forEach(heading => {
+        heading.setAttribute('aria-label', heading.textContent.trim());
+      });
+      window.dispatchEvent(new Event('portfolio-ready'));
+    };
+    if (document.getElementById('top').dataset.renderer === 'webgl2'
+        && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+      const script = document.createElement('script');
+      script.src = '/js/liquid-glass-ui.js';
+      script.onerror = ready;
+      script.onload = () => {
+        // openCase becomes callable when the overlay root has committed.
+        const overlays = document.getElementById('gl-overlays');
+        if (!overlays || overlays.firstChild) return ready();
+        const mounted = new MutationObserver(() => {
+          mounted.disconnect();
+          ready();
+        });
+        mounted.observe(overlays, {childList: true});
+      };
+      document.head.append(script);
+    } else ready();
   }
 
   if (document.readyState === 'loading') {
