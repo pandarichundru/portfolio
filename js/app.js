@@ -141,33 +141,22 @@
   }
 
   function initScrollReveals() {
-    const targets = [
-      ...document.querySelectorAll('.sec-h > div, .about .cols > div, .stats > div, .skills li, .contact h2, .contact p, .contact .copy-row'),
-    ];
-    if (!targets.length) return;
-
-    if (Motion.reduce || !('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('revealed'));
-      return;
-    }
-
-    // Browsers with scroll-driven animations reveal in pure CSS; the observer below is the fallback.
-    if (window.CSS && CSS.supports('animation-timeline: view()')) {
-      targets.forEach((el) => el.classList.add('sd-reveal'));
-      return;
-    }
-
+    if (Motion.reduce || !('IntersectionObserver' in window)) return;
+    // A view timeline rewinds when scrolling back. Only animate the first
+    // entrance from below, leaving content visible even if observation fails.
+    const targets = document.querySelectorAll(
+      '.sec-h > div:first-child, .about .cols > div, .stats > div, .skills li, .contact h2, .contact p, .contact-field'
+    );
     const obs = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
+          if (entry.boundingClientRect.top > 0) entry.target.classList.add('revealed');
           obs.unobserve(entry.target);
         }
       }
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
     targets.forEach((el, idx) => {
-      el.classList.add('reveal-ready');
       if (el.matches('.skills li')) {
         el.style.setProperty('--reveal-delay', `${Math.min((idx % 12) * 35, 350)}ms`);
       } else if (el.matches('.stats > div')) {

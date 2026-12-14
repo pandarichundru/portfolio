@@ -82,6 +82,7 @@
     let pitch = 0.6;
     let inertiaYaw = 0;
     let inertiaPitch = 0;
+    let dragPointer = null;
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
@@ -653,15 +654,20 @@
       reconcile();
     });
 
-    hero.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || e.target.closest('a, button, input, label')) return;
+    function beginDrag(id) {
       dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
       inertiaYaw = 0;
       inertiaPitch = 0;
       document.body.classList.add('orbiting');
-      try { hero.setPointerCapture(e.pointerId); } catch (_) {}
+      try { hero.setPointerCapture(id); } catch (_) {}
+    }
+
+    hero.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0 || e.target.closest('a, button, input, label')) return;
+      dragPointer = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (e.pointerType !== 'touch') beginDrag(e.pointerId);
     });
 
     hero.addEventListener('pointermove', (e) => {
@@ -669,9 +675,19 @@
         targetMouseX = (e.clientX / W - 0.5) * 2;
         targetMouseY = (e.clientY / H - 0.5) * 2;
       }
-      if (!dragging) return;
+      if (e.pointerId !== dragPointer) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
+      // Native pan-y cancels the pointer *after* its first move. Don't feed
+      // that move into the camera or its inertia until horizontal intent wins.
+      if (!dragging) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+        if (Math.abs(dx) <= Math.abs(dy)) {
+          dragPointer = null;
+          return;
+        }
+        beginDrag(e.pointerId);
+      }
       lastX = e.clientX;
       lastY = e.clientY;
       yaw -= dx * 0.0058;
@@ -681,8 +697,13 @@
       if (paused) paint();
     }, { passive: true });
 
-    const endDrag = () => {
+    const endDrag = (e) => {
+      if (e.type !== 'blur' && e.pointerId !== dragPointer) return;
+      // A child can lose its implicit touch capture when the hero takes over.
+      if (e.type === 'lostpointercapture' && e.target !== hero) return;
+      dragPointer = null;
       if (!dragging) return;
+      if (e.type !== 'pointerup') inertiaYaw = inertiaPitch = 0;
       dragging = false;
       document.body.classList.remove('orbiting');
     };

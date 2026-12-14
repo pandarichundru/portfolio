@@ -315,7 +315,7 @@ body::before {
   display: grid;
   place-items: center;
   text-align: center;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
 .hero:active { cursor: grabbing; }
@@ -1004,13 +1004,9 @@ html:has(dialog[open]) { overflow: hidden; }
    Motion: reveals, progress, glass lens cursor
    ========================================================================== */
 
-.reveal-ready { opacity: 0; translate: 0 14px; }
-.reveal-ready.revealed { opacity: 1; translate: none; transition: opacity 0.58s var(--reveal-delay, 0ms) var(--ease-out), translate 0.68s var(--reveal-delay, 0ms) var(--spring-snappy); }
-@keyframes sd-rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .sd-reveal { animation: sd-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .revealed { animation: rise 0.58s var(--ease-out) var(--reveal-delay, 0ms) backwards; }
+  @keyframes rise { from { opacity: 0; translate: 0 14px; } }
 }
 @supports (animation-timeline: scroll()) {
   body::after { content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 100; pointer-events: none; transform-origin: left; background: linear-gradient(90deg, var(--acc), #5b50e8, #0f8f82); animation: progress linear both; animation-timeline: scroll(root); }
@@ -1182,7 +1178,7 @@ html[data-tier="low"] .sheet { background: color-mix(in srgb, var(--bg) 97%, tra
   .projects { display: block; }
   .proj { display: block; box-shadow: none; background: none; break-inside: avoid; margin-bottom: 12px; border: 1px solid #ccc; }
   .proj .thumb { display: none; }
-  .reveal-ready, .sd-reveal { opacity: 1 !important; translate: none !important; animation: none !important; }
+  .revealed { animation: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 11px; color: #444; }
   .project-links a::after, .proj h3 a::after, .mail::after { content: none; }
 }
