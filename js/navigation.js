@@ -167,7 +167,6 @@
     const pageContainers = [
       nav,
       document.querySelector('.brand'),
-      document.getElementById('openSearch'),
       document.getElementById('main-content'),
       document.querySelector('footer'),
     ].filter(Boolean);
@@ -239,6 +238,11 @@
     }
 
     function syncFromScroll(force = false) {
+      const heroBar = document.querySelector('.hero-bar');
+      if (heroBar) {
+        const fade = Motion.clamp(1 - window.scrollY / 110, 0, 1);
+        heroBar.style.setProperty('--hero-bar-opacity', fade.toFixed(3));
+      }
       if (!force && performance.now() < lockUntil) return;
       const target = resolveSectionFromScroll();
       activate(target, { particles: false });
@@ -308,7 +312,6 @@
     });
 
     window.addEventListener('resize', () => {
-      if (burger?.getAttribute('aria-expanded') === 'true' && !burger.getClientRects().length) toggleSheet(false);
       updateSheetOrigin();
       place(true);
     }, { passive: true });

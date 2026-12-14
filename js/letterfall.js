@@ -59,7 +59,7 @@
   }
 
   function init() {
-    const hero = document.getElementById('terrainStage');
+    const hero = document.getElementById('top');
     const motionInput = document.getElementById('motionToggle');
     let cv = document.getElementById('terrain');
     if (!hero || !cv) return;
@@ -430,7 +430,16 @@
       const hr = hero.getBoundingClientRect();
       const boxes = [];
       const add = (b) => { if (b.width > 2 && b.height > 2) boxes.push({ l: b.left, t: b.top, r: b.right, b: b.bottom }); };
-      hero.querySelectorAll('ec-theme-switch, .stage-controls').forEach(el => add(el.getBoundingClientRect()));
+      hero.querySelectorAll('.in .eyebrow, .in h1, .in p').forEach((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        [...range.getClientRects()].forEach(add);
+      });
+      const row = hero.querySelector('.in .row');
+      if (row) {
+        const rs = [...row.children].map((c) => c.getBoundingClientRect());
+        if (rs.length) boxes.push({ l: Math.min(...rs.map((b) => b.left)), t: Math.min(...rs.map((b) => b.top)), r: Math.max(...rs.map((b) => b.right)), b: Math.max(...rs.map((b) => b.bottom)) });
+      }
       // merge fragments that sit on the same line
       boxes.sort((a, b) => a.t - b.t || a.l - b.l);
       const lines = [];
@@ -621,7 +630,7 @@
     new MutationObserver(() => {
       refreshPalette();
       paint();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ec-theme'] });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
       refreshPalette();
@@ -645,7 +654,7 @@
     });
 
     hero.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || e.target.closest('a, button, input, label, ec-theme-switch')) return;
+      if (e.button !== 0 || e.target.closest('a, button, input, label')) return;
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
@@ -657,9 +666,8 @@
 
     hero.addEventListener('pointermove', (e) => {
       if (!Motion.reduce && e.pointerType === 'mouse') {
-        const bounds = hero.getBoundingClientRect();
-        targetMouseX = ((e.clientX - bounds.left) / W - 0.5) * 2;
-        targetMouseY = ((e.clientY - bounds.top) / H - 0.5) * 2;
+        targetMouseX = (e.clientX / W - 0.5) * 2;
+        targetMouseY = (e.clientY / H - 0.5) * 2;
       }
       if (!dragging) return;
       const dx = e.clientX - lastX;

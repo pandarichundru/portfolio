@@ -1,18 +1,49 @@
-# Pandari Chundru — Portfolio
+# Pandari Chundru — Portfolio (Liquid Glass)
 
-A static portfolio covering data, application support and AI. The homepage features an interactive letter terrain, six searchable case studies, a skills index, contact options and a downloadable résumé.
+Modular static portfolio for **Pandari Chundru — Data, Application Support & AI**.
 
-## Run locally
+## Folder Structure
 
-Serve the repository root with `python3 -m http.server 8000` and open http://localhost:8000. There is no dependency install or compilation step. Vercel uses the static copy command in `vercel.json`.
+```text
+pandari-portfolio-liquid-glass/
+├── index.html                        # Semantic HTML entry point, SVG defs, content & script mounts
+├── 404.html                          # Themed 404 fallback page for static hosting
+├── README.md                         # Project documentation
+├── assets/
+│   ├── favicon.svg                   # Light/dark adaptive PC monogram favicon
+│   ├── og.png                        # 1200x630 Open Graph social share preview card
+│   ├── Pandari_Chundru_CV.pdf        # Downloadable PDF résumé
+│   └── fonts/                        # Self-hosted WOFF2 fonts (offline-ready)
+│       ├── inter-400.woff2
+│       ├── inter-500.woff2
+│       ├── inter-600.woff2
+│       ├── inter-700.woff2
+│       ├── instrument-serif-400.woff2
+│       ├── instrument-serif-400-italic.woff2
+│       └── jetbrains-mono-500.woff2
+├── css/
+│   ├── fonts.css                     # @font-face declarations pointing to assets/fonts/
+│   ├── tokens.css                    # Color, glass, rocker, typography & spring tokens
+│   ├── styles.css                    # Layout, glass materials, sections, modals & responsive rules
+│   └── liquid-glass.css              # Liquid Glass UI utility classes & portfolio slot styling
+└── js/
+    ├── motion.js                     # Damped Spring physics, reduced-motion state & burst particles
+    ├── glass.js                      # Snell's Law optical refraction & specular rim lighting
+    ├── navigation.js                 # Gooey Gravity Nav capsule, scroll-spy & fullscreen mobile sheet
+    ├── cursor.js                     # Stretching colour-inverting magnetic cursor
+    ├── cursor-lens.js                # SVG displacement filter for the optical pointer lens
+    ├── letterfall.js                 # WebGL2 instanced glyph terrain engine + Canvas 2D fallback
+    ├── projects.js                   # Segmented sliders, FLIP grid filtering, dock & case modal
+    ├── app.js                        # Coordinator: theme switcher, shortcuts, contact & scroll reveals
+    └── liquid-glass-ui.js            # Liquid Glass UI component runtime & slot mounts
+```
 
-## Eclipse UI
+## Local Preview
 
-The portfolio self-hosts the [Eclipse UI kit](https://eclipse-ui.oaken-prawn-5698.chatgpt.site/) in `assets/eclipse/`, including its Inter and Lucide notices. The stylesheet, component runtime, icons, animated sun/moon switch and graphite/pearl textures are the distributed kit files. Portfolio-specific layout and responsive styling live in `css/portfolio.css`.
+Serve with any static file server (zero build step required):
 
-- Edit the profile, project previews, case-study templates, toolkit and contact links in `index.html`.
-- `js/theme.js` bridges Eclipse with the system preference and migrates earlier portfolio theme settings.
-- `js/projects.js` handles project filtering, sorting and case studies. `js/app.js` handles search, keyboard shortcuts, contact actions and the local conversation draft.
-- `js/navigation.js`, `js/motion.js`, `js/letterfall.js` and the cursor scripts power the original navigation and terrain interactions.
+```bash
+python3 -m http.server 8000
+```
 
-Press **/** or **Ctrl/⌘ K** to search projects, skills and sections, **T** to cycle the theme, and **F** to cycle project categories. Escape closes a dialog or the mobile menu. Conversation drafts stay in the browser until the visitor chooses to copy or open one in email.
+Then open `http://localhost:8000` in your browser. Deploy the directory directly to GitHub Pages, Vercel, Netlify, or Cloudflare Pages.

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pandari Chundru — Data, Application Support &amp; AI</title>
   <meta name="description" content="Pandari Chundru — portfolio focused on data, application support, SQL, Python and AI evaluation.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c10" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pandari Chundru — Data, Application Support &amp; AI">
   <meta property="og:description" content="I explore data, solve application problems and evaluate AI — bringing curiosity and clarity to complex systems.">
@@ -20,21 +22,42 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Pandari Chundru","jobTitle":"Data, application support and AI evaluation","description":"MSc Computer Science graduate working across HxGN EAM application support, SQL Server, Apache Spark, AWS, deep learning, and AI model evaluation.","knowsAbout":["SQL","Python","HxGN EAM","Apache Spark","AWS","Application support","Deep learning","LLM evaluation","Code review"],"sameAs":["https://github.com/pandarichundru","https://www.linkedin.com/in/pandari-sainath-chundru-200bb2205/"]}
   </script>
-  <meta name="theme-color" content="#0e0e0f">
-  <link rel="preload" href="assets/eclipse/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/eclipse/eclipse.css">
-  <link rel="stylesheet" href="css/portfolio.css">
-  <script src="js/theme.js"></script>
-  <script src="assets/eclipse/eclipse.js"></script>
-  <script defer src="assets/eclipse/icons.js"></script>
-  <script defer src="assets/eclipse/theme-switch.js"></script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-400.woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('pc-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link id="liquid-glass-css" rel="stylesheet" href="css/liquid-glass.css">
 </head>
-<body class="ec-ui">
-  <a class="ec-skip" href="#work">Skip to selected work</a>
+<body>
+  <a class="skip" href="#work">Skip to selected work</a>
+
+  <!-- Shared SVG Filters (Gooey Gravity Nav + Dynamic Optical Liquid Glass Lenses) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs id="optical-defs">
+      <filter id="goo" x="-35%" y="-160%" width="170%" height="420%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8.5" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
   <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <header class="mast">
-    <div class="ec-wrap mast-inner">
-      <a class="brand ec-brand" href="#top" data-t="top" data-magnetic aria-label="Pandari Chundru, home">
+
+  <!-- PC Editorial Monogram -->
+  <a class="brand" href="#top" data-t="top" data-magnetic aria-label="Pandari Chundru, home">
     <svg class="brand-mark" viewBox="0 0 56 44" fill="none" aria-hidden="true">
       <path class="brand-p" d="M9 36V8M5.8 8H19c6 0 10 3.7 10 8.8s-4 8.8-10 8.8H9M5.8 36h7.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <path class="brand-c" d="M46.5 13.5a13.4 13.4 0 1 0 .4 17.2" stroke-width="2.6" stroke-linecap="round"/>
@@ -42,289 +65,298 @@
     </svg>
     <span class="brand-name">Pandari Chundru</span>
   </a>
-      <nav class="ec-nav nav" id="nav" aria-label="Primary">
-        <span class="fx" aria-hidden="true"><span class="pill"></span></span>
-        <a href="#top" data-t="top">Home</a>
-        <a href="#work" data-t="work">Work</a>
-        <a href="#about" data-t="about">About</a>
-        <a href="#contact" data-t="contact">Contact</a>
-      </nav>
-      <div class="mast-actions">
-        <button class="ec-btn search-trigger" id="openSearch" type="button" aria-label="Search portfolio" aria-haspopup="dialog">
-          <ec-icon name="search"></ec-icon><span>Search</span><kbd>/</kbd>
-        </button>
-        <button class="ec-btn ec-icon-btn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><ec-icon name="menu"></ec-icon></button>
-      </div>
-    </div>
-  </header>
-  <nav class="sheet" id="sheet" aria-label="Mobile navigation" inert>
-        <a href="#top" data-t="top">Home</a>
-        <a href="#work" data-t="work">Work</a>
-        <a href="#about" data-t="about">About</a>
-        <a href="#contact" data-t="contact">Contact</a>
-  </nav>
-  <main id="main-content">
-    <section id="top" class="hero" tabindex="-1" aria-labelledby="intro-title">
-      <div class="ec-wrap hero-layout">
-        <div class="in" data-ec-enter>
-          <p class="ec-kicker">Data, application support and AI</p>
-          <h1 id="intro-title"><span class="greeting">Hi, I’m</span> Pandari Chundru.</h1>
-          <p class="ec-lead">I explore data, solve application problems and evaluate AI — bringing curiosity and clarity to complex systems.</p>
-          <div class="ec-row row">
-            <a class="ec-btn ec-primary" href="#work" data-t="work"><ec-icon name="layout-grid"></ec-icon>View work</a>
-            <a class="ec-btn" href="#contact" data-t="contact"><ec-icon name="mail"></ec-icon>Get in touch</a>
-          </div>
-        </div>
-        <div class="ec-stage material-stage" id="terrainStage">
-          <canvas id="terrain" aria-hidden="true"></canvas>
-          <ec-theme-switch></ec-theme-switch>
-          <div class="stage-controls">
-            <span>Drag to orbit</span>
-            <label><input class="ec-switch" id="motionToggle" type="checkbox" role="switch" checked>Motion</label>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="ec-wrap portfolio-section" id="work" tabindex="-1" aria-labelledby="work-title">
-      <div class="section-intro">
-        <div><p class="ec-kicker">Selected work</p><h2 id="work-title">Work &amp; interests.</h2></div>
-        <p class="ec-lead">Public work, hands-on engineering experience, and technical projects across data, applications, and AI.</p>
-      </div>
-      <div class="work-toolbar">
-        <div class="ec-segments" id="filterSeg" role="radiogroup" aria-label="Filter projects">
-      <label class="ec-choice"><input type="radio" name="filter" value="all" checked><span>All</span></label>
-      <label class="ec-choice"><input type="radio" name="filter" value="data"><span>Data</span></label>
-      <label class="ec-choice"><input type="radio" name="filter" value="support"><span>Support</span></label>
-      <label class="ec-choice"><input type="radio" name="filter" value="ai"><span>AI</span></label>
-    </div>
-        <div class="work-options">
-          <label class="toggle-label"><input type="checkbox" class="ec-switch" id="publicOnly">Public work only</label>
-          <label class="sort"><span class="ec-sr">Sort projects</span>
-            <select class="ec-input" id="projectSort"><option value="featured">Featured first</option><option value="az">A to Z</option><option value="area">By area</option></select>
-            <ec-icon name="chevron-down"></ec-icon>
-          </label>
+  <!-- Primary Gooey Gravity Liquid Glass Navigation -->
+  <nav class="nav glass" id="nav" aria-label="Primary">
+    <div class="fx" aria-hidden="true"><span class="pill"></span></div>
+    <ul>
+      <li><a href="#top" data-t="top">Home</a></li>
+      <li><a href="#work" data-t="work">Work</a></li>
+      <li><a href="#about" data-t="about">About</a></li>
+      <li><a href="#contact" data-t="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Mobile / Fullscreen Sheet Trigger -->
+  <button class="burger glass" id="burger" data-magnetic aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+    <i></i><i></i>
+  </button>
+
+  <nav class="sheet" id="sheet" aria-label="Fullscreen navigation" inert>
+    <a href="#top" data-t="top">Home</a>
+    <a href="#work" data-t="work">Work</a>
+    <a href="#about" data-t="about">About</a>
+    <a href="#contact" data-t="contact">Contact</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <div class="in">
+        <div class="eyebrow">Data, application support and AI</div>
+        <h1>Hi, I'm <em>Pandari Chundru.</em></h1>
+        <p>I explore data, solve application problems and evaluate AI — bringing curiosity and clarity to complex systems.</p>
+        <div class="row">
+          <a class="btn solid" href="#work" data-t="work" data-magnetic>
+            <span class="btn-label">View work</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn glass" href="#contact" data-t="contact" data-magnetic>
+            <span class="btn-label">Get in touch</span>
+          </a>
         </div>
       </div>
+
+      <div class="hero-bar">
+        <span class="hint"><span class="hint-dot" aria-hidden="true"></span>Drag to orbit</span>
+        <label class="motion-control" title="Toggle terrain animation">
+          <input id="motionToggle" type="checkbox" role="switch" checked>
+          <span class="rocker" aria-hidden="true"></span>
+          <span>Motion</span>
+        </label>
+        <span class="gl-slot" id="gl-motion"></span>
+      </div>
+    </header>
+
+    <!-- WORK -->
+    <section class="wrap" id="work">
+      <div class="sec-h">
+        <div>
+          <div class="eyebrow work-kicker">Selected work</div>
+          <h2>Work &amp; interests.</h2>
+          <p class="work-intro">Public work, hands-on engineering experience, and technical projects across data, applications, and AI. <span class="hover-only">Hover or focus a row to preview it.</span></p>
+        </div>
+
+        <div class="seg glass" id="filterSeg" role="radiogroup" aria-label="Filter projects" style="--n:4">
+          <i class="ind" aria-hidden="true"></i>
+          <label><input type="radio" name="filter" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="filter" value="data"><span>Data</span></label>
+          <label><input type="radio" name="filter" value="support"><span>Support</span></label>
+          <label><input type="radio" name="filter" value="ai"><span>AI</span></label>
+        </div>
+        <div class="gl-slot" id="gl-filter"></div>
+      </div>
+
+      <div class="work-tools" role="group" aria-label="Find and sort work">
+        <div class="gl-slot" id="gl-worktools"></div>
+      </div>
+
       <div class="projects" id="projects">
         <!-- 01: EAM Academy (Public Project) -->
-        <article class="proj proj--feature ec-panel" data-cat="data">
-          <div class="card-top">
-            <span class="project-icon" aria-hidden="true"><ec-icon name="book-open"></ec-icon></span>
-            <details class="preview"><summary>Preview</summary>
-            <div class="thumb">
+        <article class="proj proj--feature" data-cat="data" style="--c1:#ff5a36;--c2:#ffb703">
+          <div class="thumb" aria-hidden="true">
             <div class="fc-head"><strong>EAM Academy curriculum</strong><span>Public project</span></div>
             <pre class="fc-code">SELECT asset_id FROM eam;</pre><ol class="fc-list"><li><em>Learn</em><span>Assets, EAM and orders</span></li><li><em>Practise</em><span>SQL playground</span></li></ol>
           </div>
-            </details>
-          </div>
           <div class="meta">
-            <div class="cat"><span class="live-badge">Live project</span> · Data</div>
+            <div class="cat"><span class="live-badge">Live project</span><span class="gl-slot" id="gl-live"></span><span class="gl-only"> Public project ·</span> Data</div>
             <h3>
               <a href="https://pandarichundru.github.io/eam-academy/" target="_blank" rel="noopener" aria-label="Open EAM Academy">
-                EAM Academy <ec-icon class="link-arrow" name="external-link" aria-hidden="true"></ec-icon>
+                EAM Academy <span class="link-arrow" aria-hidden="true">↗</span>
               </a>
             </h3>
             <p>A learning platform for enterprise applications, SQL and database concepts, with hands-on practice.</p>
             <div class="project-tags"><span>SQL</span><span>Learning platform</span><span>GitHub Pages</span></div>
             <div class="project-links">
-              <button type="button" class="case-btn ec-btn ec-sm">Case study</button>
-              <a href="https://pandarichundru.github.io/eam-academy/" target="_blank" rel="noopener">Open project</a>
-              <a href="https://github.com/pandarichundru/eam-academy" target="_blank" rel="noopener">Source</a>
+              <button type="button" class="case-btn">Case study</button>
+              <a href="https://pandarichundru.github.io/eam-academy/" target="_blank" rel="noopener">Open project <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/pandarichundru/eam-academy" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <template class="case-tpl" data-kind="Public project · Data" data-title="EAM Academy" data-link="https://pandarichundru.github.io/eam-academy/" data-link-label="Open EAM Academy"><p data-h="The problem">Enterprise asset management and SQL are hard to learn without a safe place to practise on realistic concepts.</p><p data-h="Approach">A learning site that pairs short lessons on enterprise applications and database concepts with a hands-on SQL playground, so each idea can be tried straight away.</p><ul data-h="Tools" class="case-tools"><li>SQL</li><li>Learning platform</li><li>GitHub Pages</li></ul></template>
         </article>
 
         <!-- 02: HxGN EAM & Application Support -->
-        <article class="proj ec-panel" data-cat="support">
-          <div class="card-top">
-            <span class="project-icon" aria-hidden="true"><ec-icon name="layers"></ec-icon></span>
-            <details class="preview"><summary>Preview</summary>
-            <div class="thumb">
+        <article class="proj" data-cat="support" style="--c1:#4b3fe0;--c2:#8f7bff">
+          <div class="thumb" aria-hidden="true">
             <div class="fc-head"><strong>HxGN EAM &amp; SQL Server</strong><span>Experience</span></div>
             <ol class="fc-list"><li><em>Observe</em><span>Isolate module symptom</span></li><li><em>Trace</em><span>Query SQL Server tables</span></li><li><em>Verify</em><span>Check EAM business logic</span></li><li><em>Resolve</em><span>Document fix &amp; workflow</span></li></ol>
-          </div>
-            </details>
           </div>
           <div class="meta">
             <div class="cat">Experience · Enterprise EAM</div>
             <h3>Application support &amp; HxGN EAM</h3>
             <p>Investigating HxGN EAM module behaviour, writing SQL Server queries to trace transaction data, and validating workflows.</p>
             <div class="project-tags"><span>HxGN EAM</span><span>SQL Server</span><span>Workflow validation</span></div>
-            <div class="project-links"><button type="button" class="case-btn ec-btn ec-sm">Case study</button></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
           <template class="case-tpl" data-kind="Experience · Enterprise EAM" data-title="Application support &amp; HxGN EAM"><p data-h="Role &amp; focus">Working across HxGN EAM core functionalities as an Associate Consultant, pairing business process knowledge with direct database investigation.</p><p data-h="Approach">Trace transactions across SQL Server tables, inspect relationships and configurations against workflow expectations, and document root-cause resolutions cleanly.</p><ul data-h="Credentials &amp; stack" class="case-tools"><li>HxGN EAM</li><li>SQL Server</li><li>Hexagon Navigation Certified</li></ul></template>
         </article>
 
         <!-- 03: AI Model Evaluation (Outlier) -->
-        <article class="proj ec-panel" data-cat="ai">
-          <div class="card-top">
-            <span class="project-icon" aria-hidden="true"><ec-icon name="code-xml"></ec-icon></span>
-            <details class="preview"><summary>Preview</summary>
-            <div class="thumb">
+        <article class="proj" data-cat="ai" style="--c1:#2ec4b6;--c2:#1b4965">
+          <div class="thumb" aria-hidden="true">
             <div class="fc-head"><strong>Code &amp; response evaluation</strong><span>Experience</span></div>
             <ol class="fc-list"><li><em>Review</em><span>Audit Python &amp; SQL logic</span></li><li><em>Compare</em><span>Evaluate model candidates</span></li><li><em>Rank</em><span>Score guideline adherence</span></li><li><em>Explain</em><span>Write actionable fixes</span></li></ol>
-          </div>
-            </details>
           </div>
           <div class="meta">
             <div class="cat">Experience · AI</div>
             <h3>AI model evaluation</h3>
             <p>Evaluating AI-generated Python and SQL code against quality benchmarks, ranking responses, and writing technical corrections.</p>
             <div class="project-tags"><span>Python</span><span>SQL</span><span>Response ranking</span></div>
-            <div class="project-links"><button type="button" class="case-btn ec-btn ec-sm">Case study</button></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
           <template class="case-tpl" data-kind="Experience · AI" data-title="AI model evaluation"><p data-h="The challenge">Model outputs often look syntactically convincing while hiding subtle logic, edge-case, or SQL join bugs.</p><p data-h="Approach">Verify Python and SQL solutions directly against test cases and rubric guidelines, rank competing responses, and write clear corrective feedback for model training.</p><ul data-h="Tools" class="case-tools"><li>Python</li><li>SQL</li><li>Code review</li><li>Response ranking</li></ul></template>
         </article>
 
         <!-- 04: MRI Brain Tumour Classification (Deep Learning Project) -->
-        <article class="proj ec-panel" data-cat="ai">
-          <div class="card-top">
-            <span class="project-icon" aria-hidden="true"><ec-icon name="image"></ec-icon></span>
-            <details class="preview"><summary>Preview</summary>
-            <div class="thumb">
+        <article class="proj" data-cat="ai" style="--c1:#0f766e;--c2:#5fd6c8">
+          <div class="thumb" aria-hidden="true">
             <div class="fc-head"><strong>Deep learning benchmark</strong><span>ML project</span></div>
             <ol class="fc-list"><li><em>EfficientNetB0</em><span>&gt;95% test accuracy (selected)</span></li><li><em>Custom CNN</em><span>~93% baseline accuracy</span></li><li><em>MLPClassifier</em><span>~85% baseline comparison</span></li></ol>
-          </div>
-            </details>
           </div>
           <div class="meta">
             <div class="cat">Project · Deep learning</div>
             <h3>MRI brain tumour classification</h3>
             <p>Built an EfficientNetB0 transfer learning classifier achieving over 95% accuracy on brain MRI images, benchmarked against custom CNN and MLP models.</p>
             <div class="project-tags"><span>Python</span><span>EfficientNetB0</span><span>CNN &amp; ML</span></div>
-            <div class="project-links"><button type="button" class="case-btn ec-btn ec-sm">Case study</button></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
           <template class="case-tpl" data-kind="Project · Deep learning" data-title="MRI brain tumour classification"><p data-h="Objective">Classify patient MRI scans accurately into tumour categories using transfer learning and comparative model selection.</p><p data-h="Methodology">Trained an EfficientNetB0 model (>95% accuracy) and benchmarked it against a custom CNN (~93%) and MLPClassifier (~85%) to pick the strongest model for generalisation.</p><ul data-h="Stack" class="case-tools"><li>Python</li><li>EfficientNetB0</li><li>Deep Learning</li><li>CNN</li></ul></template>
         </article>
 
         <!-- 05: Big Data Web Log Analytics (Spark Project) -->
-        <article class="proj ec-panel" data-cat="data">
-          <div class="card-top">
-            <span class="project-icon" aria-hidden="true"><ec-icon name="chart-line"></ec-icon></span>
-            <details class="preview"><summary>Preview</summary>
-            <div class="thumb">
+        <article class="proj" data-cat="data" style="--c1:#3a1a10;--c2:#ff5a36">
+          <div class="thumb" aria-hidden="true">
             <div class="fc-head"><strong>Spark log pipeline</strong><span>Data project</span></div>
             <pre class="fc-code">SELECT status, COUNT(*) AS hits
 FROM web_logs
 GROUP BY status
 ORDER BY hits DESC;</pre><ol class="fc-list"><li><em>Output</em><span>Cleaned DataFrames &amp; trend charts</span></li></ol>
           </div>
-            </details>
-          </div>
           <div class="meta">
             <div class="cat">Project · Data engineering</div>
             <h3>Big data log analytics</h3>
             <p>Processed large-scale unstructured web logs with Apache Spark DataFrames, Spark SQL aggregations, and Python visualisations.</p>
             <div class="project-tags"><span>Apache Spark</span><span>Spark SQL</span><span>Matplotlib &amp; Seaborn</span></div>
-            <div class="project-links"><button type="button" class="case-btn ec-btn ec-sm">Case study</button></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
           <template class="case-tpl" data-kind="Project · Data engineering" data-title="Big data log analytics"><p data-h="Problem">Raw unstructured server logs contain valuable traffic and error patterns that are slow to parse manually.</p><p data-h="Pipeline">Structured large log volumes into Apache Spark DataFrames, authored Spark SQL analytical queries, and visualised usage trends with Matplotlib and Seaborn.</p><ul data-h="Stack" class="case-tools"><li>Apache Spark</li><li>Spark SQL</li><li>Python</li><li>Matplotlib &amp; Seaborn</li></ul></template>
         </article>
 
         <!-- 06: AWS Cloud Movie Streaming Platform -->
-        <article class="proj ec-panel" data-cat="support">
-          <div class="card-top">
-            <span class="project-icon" aria-hidden="true"><ec-icon name="cloud"></ec-icon></span>
-            <details class="preview"><summary>Preview</summary>
-            <div class="thumb">
+        <article class="proj" data-cat="support" style="--c1:#2d2a86;--c2:#6c63ff">
+          <div class="thumb" aria-hidden="true">
             <div class="fc-head"><strong>AWS architecture</strong><span>Cloud project</span></div>
             <ol class="fc-list"><li><em>Compute</em><span>EC2 &amp; API Gateway REST APIs</span></li><li><em>Storage</em><span>S3 media assets &amp; RDS</span></li><li><em>Delivery</em><span>CloudFront edge caching</span></li></ol>
-          </div>
-            </details>
           </div>
           <div class="meta">
             <div class="cat">Project · Cloud infrastructure</div>
             <h3>AWS cloud streaming platform</h3>
             <p>Architected a scalable media streaming application using AWS EC2, S3, RDS, CloudFront edge delivery, and API Gateway REST APIs.</p>
             <div class="project-tags"><span>AWS EC2 &amp; S3</span><span>RDS &amp; CloudFront</span><span>API Gateway</span></div>
-            <div class="project-links"><button type="button" class="case-btn ec-btn ec-sm">Case study</button></div>
+            <div class="project-links"><button type="button" class="case-btn">Case study</button></div>
           </div>
           <template class="case-tpl" data-kind="Project · Cloud infrastructure" data-title="AWS cloud streaming platform"><p data-h="Goal">Design a responsive, cost-effective cloud backend capable of reliably serving streaming media and metadata.</p><p data-h="Architecture">Paired EC2 compute with S3 object storage, relational RDS persistence, CloudFront global content delivery, and secured API Gateway endpoints.</p><ul data-h="AWS services" class="case-tools"><li>AWS EC2 &amp; S3</li><li>RDS</li><li>CloudFront</li><li>API Gateway</li></ul></template>
         </article>
       </div>
 
-
-      <p id="projectCount" class="ec-caption" role="status" aria-live="polite">6 entries</p>
+      <p class="sample" id="projectCount" role="status" aria-live="polite">6 entries · Public work, experience, and technical projects.</p>
     </section>
 
-    <section class="about-band" id="about" tabindex="-1" aria-labelledby="about-title">
-      <div class="ec-wrap about-layout">
-        <div class="ec-stack about-copy">
-          <p class="ec-kicker">Background</p><h2 id="about-title">A little about me.</h2>
-          <p>I'm a Computer Science postgraduate (MSc, University of East London) working at the intersection of data, enterprise applications, and artificial intelligence.</p>
-          <p>My experience covers HxGN EAM application support with SQL Server troubleshooting alongside AI model evaluation, reviewing Python and SQL code against quality benchmarks. I also build practical educational tools like EAM Academy.</p>
-          <p><strong>Right now</strong> I’m growing EAM Academy, working with HxGN EAM and SQL Server, and evaluating AI-generated code.</p>
-          <div class="focus-areas">
-            <details class="ec-accordion"><summary>SQL · Data &amp; databases</summary><p>Exploring relational data, query logic, database structures and practical problem solving.</p></details>
-            <details class="ec-accordion"><summary>AI · Model evaluation</summary><p>Reviewing AI-generated Python and SQL code, ranking responses and explaining corrections.</p></details>
-            <details class="ec-accordion"><summary>EAM · Enterprise applications</summary><p>Building a learning platform for enterprise applications, SQL and database concepts, with hands-on practice.</p></details>
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="wrap cols">
+        <div>
+          <div class="about-panel about-intro">
+            <div class="eyebrow about-kicker">Background</div>
+            <h2>A little about me.</h2>
+            <p>I'm a Computer Science postgraduate (MSc, University of East London) working at the intersection of data, enterprise applications, and artificial intelligence.</p>
+            <p>My experience covers HxGN EAM application support with SQL Server troubleshooting alongside AI model evaluation, reviewing Python and SQL code against quality benchmarks. I also build practical educational tools like EAM Academy.</p>
+            <div class="gl-slot gl-about-pop" id="gl-howi"></div>
           </div>
-          <details class="ec-accordion"><summary>How I troubleshoot</summary>
-            <ol><li><strong>Observe.</strong> Watch the behaviour.</li><li><strong>Isolate.</strong> Find the failing step.</li><li><strong>Verify.</strong> Check against the workflow.</li><li><strong>Resolve.</strong> Fix and record it.</li></ol>
-          </details>
+          <p class="now"><strong>Right now:</strong> growing EAM Academy, working with HxGN EAM &amp; SQL Server, and evaluating AI-generated code.</p>
+          <div class="stats">
+            <div><strong>SQL</strong><span>data &amp; databases</span></div>
+            <div><strong>AI</strong><span>model evaluation</span></div>
+            <div><strong>EAM</strong><span>enterprise applications</span></div>
+          </div>
+          <div class="gl-slot gl-block" id="gl-stats"></div>
         </div>
-        <div class="ec-panel toolkit"><h3>Toolkit</h3>
-          <details class="ec-accordion skill-group" id="skills-0" open><summary>Data</summary><ul class="skills"><li>SQL</li><li>SQL Server</li><li>Python</li><li>Apache Spark</li><li>Spark SQL</li><li>NumPy &amp; Pandas</li></ul></details>
-          <details class="ec-accordion skill-group" id="skills-1"><summary>Applications</summary><ul class="skills"><li>HxGN EAM</li><li>Application support</li><li>Troubleshooting</li><li>Workflow validation</li><li>Technical documentation</li></ul></details>
-          <details class="ec-accordion skill-group" id="skills-2"><summary>AI &amp; ML</summary><ul class="skills"><li>LLM evaluation</li><li>Code review</li><li>Response ranking</li><li>Deep learning (EfficientNetB0)</li></ul></details>
-          <details class="ec-accordion skill-group" id="skills-3"><summary>Cloud &amp; certifications</summary><ul class="skills"><li>AWS Cloud Practitioner</li><li>Databricks Data Engineering</li><li>Hexagon Navigation</li><li>EC2, S3, RDS &amp; CloudFront</li></ul></details>
+        <div class="toolkit">
+          <h3 class="skills-h">Toolkit</h3>
+          <div class="skill-group"><h4>Data</h4><ul class="skills"><li>SQL</li><li>SQL Server</li><li>Python</li><li>Apache Spark</li><li>Spark SQL</li><li>NumPy &amp; Pandas</li></ul></div>
+          <div class="skill-group"><h4>Applications</h4><ul class="skills"><li>HxGN EAM</li><li>Application support</li><li>Troubleshooting</li><li>Workflow validation</li><li>Technical documentation</li></ul></div>
+          <div class="skill-group"><h4>AI &amp; ML</h4><ul class="skills"><li>LLM evaluation</li><li>Code review</li><li>Response ranking</li><li>Deep learning (EfficientNetB0)</li></ul></div>
+          <div class="skill-group"><h4>Cloud &amp; certifications</h4><ul class="skills"><li>AWS Cloud Practitioner</li><li>Databricks Data Engineering</li><li>Hexagon Navigation</li><li>EC2, S3, RDS &amp; CloudFront</li></ul></div>
+          <div class="gl-slot gl-block" id="gl-toolkit"></div>
         </div>
       </div>
     </section>
-    <section class="ec-wrap portfolio-section" id="contact" tabindex="-1" aria-labelledby="contact-title">
-      <div class="ec-panel contact-card">
-        <p class="ec-kicker">Connect</p><h2 id="contact-title">Let's make something useful.</h2>
-        <p class="ec-lead">Explore my public work and connect through GitHub. I am interested in data, application support and AI opportunities.</p>
-        <div class="ec-row contact-actions">
-          <a class="ec-btn ec-primary" id="mailBtn" href="mailto:pandarichundru@gmail.com"><ec-icon name="mail"></ec-icon>Email me</a>
-          <a class="ec-btn" id="linkedinBtn" href="https://www.linkedin.com/in/pandari-sainath-chundru-200bb2205/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="ec-btn" id="resumeBtn" href="assets/Pandari_Chundru_CV.pdf" download="Pandari_Chundru_CV.pdf"><ec-icon name="download"></ec-icon>Résumé (PDF)</a>
-          <button type="button" class="ec-btn" id="planBtn" aria-haspopup="dialog"><ec-icon name="calendar"></ec-icon>Plan a conversation</button>
-        </div>
-        <div class="profile-link">
-          <a id="githubLink" class="ec-link" href="https://github.com/pandarichundru" target="_blank" rel="noopener">github.com/pandarichundru</a>
-          <button class="ec-btn ec-icon-btn ec-sm" id="copyBtn" aria-label="Copy GitHub link" type="button"><ec-icon name="copy"></ec-icon></button>
-        </div>
+
+    <!-- CONTACT -->
+    <section class="wrap contact" id="contact" tabindex="-1" data-email="pandarichundru@gmail.com" data-linkedin="https://www.linkedin.com/in/pandari-sainath-chundru-200bb2205/" data-resume="assets/Pandari_Chundru_CV.pdf">
+      <div class="eyebrow contact-kicker">Connect</div>
+      <h2>Let's make something <em>useful.</em></h2>
+      <p>Explore my public work and connect through GitHub. I am interested in data, application support and AI opportunities.</p>
+      <div class="contact-field">
+        <a class="mail" href="https://github.com/pandarichundru" target="_blank" rel="noopener">github.com/pandarichundru</a>
+        <button class="btn solid ghost" id="copyBtn" type="button" data-copy="https://github.com/pandarichundru" data-magnetic>
+          <span class="btn-label">Copy link</span>
+        </button>
+        <span class="gl-slot" id="gl-copy"></span>
       </div>
+      <div class="gl-slot gl-block" id="gl-contact"></div>
+      <div class="contact-actions">
+        <a class="btn solid" href="https://github.com/pandarichundru" target="_blank" rel="noopener" data-magnetic>
+          <span class="btn-label">Open GitHub</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn glass" id="mailBtn" href="#" hidden data-magnetic><span class="btn-label">Email me</span></a>
+        <a class="btn glass" id="linkedinBtn" href="#" hidden data-magnetic><span class="btn-label">LinkedIn</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn glass" id="resumeBtn" download="Pandari_Chundru_CV.pdf" href="#" hidden data-magnetic><span class="btn-label">Résumé (PDF)</span></a>
+      </div>
+      <div class="status" id="copyStatus" role="status" aria-live="polite"></div>
     </section>
   </main>
-  <footer class="ec-wrap ec-footer ec-between">
-    <div><span>© 2026 Pandari Chundru</span><p class="ec-caption">Press <kbd>T</kbd> for theme, <kbd>F</kbd> for filter.</p></div>
-    <div class="ec-segments" id="themeSeg" role="radiogroup" aria-label="Theme">
-      <label class="ec-choice"><input type="radio" name="theme" value="system" checked><span>System</span></label>
-      <label class="ec-choice"><input type="radio" name="theme" value="light"><span>Light</span></label>
-      <label class="ec-choice"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Pandari Chundru. <span class="kbd-hint">Press <kbd>T</kbd> for theme, <kbd>F</kbd> for filter.</span></span>
+    <div class="seg glass" id="themeSeg" role="radiogroup" aria-label="Theme" style="--n:3">
+      <i class="ind" aria-hidden="true"></i>
+      <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
     </div>
-    <details class="credits"><summary>Interaction credits</summary><p>Controls and materials by <a href="https://eclipse-ui.oaken-prawn-5698.chatgpt.site/">Eclipse UI</a>. Terrain inspired by <a href="https://codepen.io/prisoner849/pen/vYMvpXX">Letterfall</a>, navigation by <a href="https://codepen.io/simeydotme/pen/qEBmggz">Gooey Gravity Navigation</a>, and pointer by <a href="https://codepen.io/dev_loop/pen/abxJMxL">Sticky/Stretching Cursor</a>.</p></details>
+    <div class="gl-slot" id="gl-theme"></div>
+    <details class="credits">
+      <summary>Interaction inspiration</summary>
+      <p>
+        The glass controls are <a href="https://liquidglass.onemorethink.dev/docs" target="_blank" rel="noopener">Liquid Glass UI</a> (MIT):
+        buttons, action button, tabs, badge, slide to confirm, card, button group, slider, switch, checkbox, select,
+        dropdown menu, popover, menu, search, input, dialog, accordion, toast, date reel and the theme sweep.
+      </p>
+      <p>
+        Original implementations inspired by
+        <a href="https://codepen.io/Petr-Knoll/pen/QwWLZdx" target="_blank" rel="noopener">Glass Button</a>,
+        <a href="https://codepen.io/jh3y/pen/vEEZxOM" target="_blank" rel="noopener">Dynamic Toggle</a>,
+        <a href="https://codepen.io/Petr-Knoll/pen/qEBWjRV" target="_blank" rel="noopener">Push Button</a>,
+        <a href="https://codepen.io/jkantner/pen/RwmoqNP" target="_blank" rel="noopener">Neumorphic Rocker Switch</a>,
+        <a href="https://codepen.io/prisoner849/pen/vYMvpXX" target="_blank" rel="noopener">Letterfall</a>,
+        <a href="https://codepen.io/dev_loop/pen/abxJMxL" target="_blank" rel="noopener">Sticky/Stretching Cursor</a>,
+        <a href="https://codepen.io/DenDionigi/pen/JodwNzX" target="_blank" rel="noopener">Apple Liquid Glass Switcher</a>,
+        <a href="https://codepen.io/maxuiux/pen/VYLQJoy" target="_blank" rel="noopener">Liquid Glass Slider</a> and
+        <a href="https://codepen.io/simeydotme/pen/qEBmggz" target="_blank" rel="noopener">Gooey Gravity Navigation</a>.
+      </p>
+    </details>
   </footer>
 
-  <dialog class="ec-dialog" id="caseDialog" aria-labelledby="caseTitle">
-    <button type="button" class="ec-btn ec-icon-btn dialog-close" data-ec-close aria-label="Close case study"><ec-icon name="x"></ec-icon></button>
-    <div class="case-body ec-stack"></div>
+  <dialog class="case" id="caseDialog" aria-labelledby="caseTitle">
+    <button type="button" class="case-close" data-close aria-label="Close case study">×</button>
+    <div class="case-body"></div>
   </dialog>
-  <dialog class="ec-dialog" id="searchDialog" aria-labelledby="searchTitle">
-    <div class="ec-between"><h2 id="searchTitle">Search portfolio</h2><button type="button" class="ec-btn ec-icon-btn" data-ec-close aria-label="Close search"><ec-icon name="x"></ec-icon></button></div>
-    <label class="ec-inset"><ec-icon name="search"></ec-icon><input id="searchBox" autofocus type="search" aria-label="Find a project, skill or page" placeholder="Find a project, skill or page"></label>
-    <div class="search-results" id="searchResults"></div>
-  </dialog>
-  <dialog class="ec-dialog" id="planDialog" aria-labelledby="planTitle">
-    <div class="ec-between"><h2 id="planTitle">Plan a conversation</h2><button type="button" class="ec-btn ec-icon-btn" data-ec-close aria-label="Close planner"><ec-icon name="x"></ec-icon></button></div>
-    <form class="ec-stack" id="planForm">
-      <label>Your name<input class="ec-input" name="sender" autocomplete="given-name" required></label>
-      <label>What would you like to talk about?<input class="ec-input" name="topic"></label>
-      <label>Suggested time (optional)<input class="ec-input" name="time" type="datetime-local"></label>
-      <button class="ec-btn ec-primary" type="submit">Prepare draft</button>
-      <div class="ec-stack" id="draftResult" hidden><label>Your draft<textarea class="ec-input" id="draftText" rows="4" readonly></textarea></label><div class="ec-row"><button type="button" class="ec-btn" id="copyDraft">Copy draft</button><a class="ec-btn" id="emailDraft">Open in email</a></div></div>
-    </form>
-  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Core Motion, Physics Glass, Canvas & Portfolio Scripts -->
   <script defer src="js/motion.js"></script>
+  <script defer src="js/glass.js"></script>
   <script defer src="js/navigation.js"></script>
   <script defer src="js/cursor.js"></script>
-  <script defer src="js/cursor-lens.js"></script>
   <script defer src="js/letterfall.js"></script>
   <script defer src="js/projects.js"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="js/cursor-lens.js"></script>
+  <script defer src="js/liquid-glass-ui.js"></script>
 </body>
 </html>
