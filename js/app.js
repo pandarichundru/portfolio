@@ -114,10 +114,14 @@
     };
     wire('mailBtn', email ? `mailto:${email}` : '', false);
     wire('linkedinBtn', linkedin, true);
-    wire('resumeBtn', resume, false);
     const slider = sec.querySelector('.slide-fallback input');
     slider.addEventListener('change', () => {
-      if (slider.valueAsNumber >= 95) document.getElementById('resumeBtn').click();
+      if (slider.valueAsNumber >= 95 && resume) {
+        const link = document.createElement('a');
+        link.href = resume;
+        link.download = '';
+        link.click();
+      }
       slider.value = '0';
     });
 

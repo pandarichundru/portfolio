@@ -180,7 +180,7 @@ for (const fallback of [true,false]) {
       await expect(page.locator('#linkedinBtn')).toHaveAttribute('href', /^https:\/\/www.linkedin.com\/in\//);
     });
 
-    test('PDF link and slide each deliver one original file', async ({page}) => {
+    test('the résumé slider is the only download control and delivers one original PDF per activation', async ({page}) => {
       await visit(page);
       let total = 0;
       page.on('download', () => total++);
@@ -190,9 +190,10 @@ for (const fallback of [true,false]) {
         expect(readFileSync(await download.path()).equals(file)).toBe(true);
         await download.delete();
       }
-      await check(() => page.locator('#resumeBtn').tap());
-      await check(() => page.locator('#resumeBtn').press('Enter'));
-      const slider = page.getByRole('slider');
+      await expect(page.locator('#contact a[download]')).toHaveCount(0);
+      const slider = page.locator('#contact').getByRole('slider');
+      await expect(slider).toHaveCount(1);
+      await expect(slider).toHaveAccessibleName('Slide to download résumé');
       await slider.evaluate(e => e.scrollIntoView({block:'center',behavior:'instant'}));
       const box = await slider.boundingBox();
       await check(async () => {
@@ -202,7 +203,15 @@ for (const fallback of [true,false]) {
         await page.mouse.move(box.x + box.width - 2,y,{steps:16});
         await page.mouse.up();
       });
-      expect(total).toBe(3);
+      expect(total).toBe(1);
+      const native = await slider.evaluate(el => el.matches('input[type=range]'));
+      // The glass control stays in its Downloaded state for the current visit.
+      if (!native) {
+        await expect(slider).toHaveAttribute('data-state','success');
+        await visit(page);
+      }
+      await check(() => slider.press(native ? 'End' : 'Enter'));
+      expect(total).toBe(2);
     });
   });
 }
@@ -213,8 +222,9 @@ test('six clean routes, refresh, metadata, assets and genuine 404', async ({page
   const routes = await page.locator('.proj').evaluateAll(cards => cards.map(card =>
     ['/work/' + card.dataset.slug, card.querySelector('template').dataset.title]));
   expect(routes).toHaveLength(6);
-  const assets = await page.locator('link[rel=stylesheet], link[rel=icon], link[rel=preload], script[src], #resumeBtn')
+  const assets = await page.locator('link[rel=stylesheet], link[rel=icon], link[rel=preload], script[src]')
     .evaluateAll(nodes => nodes.map(n => new URL(n.href || n.src).pathname));
+  assets.push(await page.locator('#contact').getAttribute('data-resume'));
   for (const path of new Set([...assets, '/js/liquid-glass-ui.js', '/assets/og.png'])) {
     const asset = await request.get(path);
     expect(asset.status(), path).toBe(200);
@@ -285,5 +295,5 @@ test('low transparency keeps the fallback usable with native touch and zoom', as
   await expect(page.locator('meta[name=viewport]')).not.toHaveAttribute('content', /maximum-scale|user-scalable=no/);
   await page.locator(button).tap();
   await expect(page).toHaveURL(/#contact$/);
-  await expect(page.locator('#resumeBtn')).toBeVisible();
+  await expect(page.getByRole('slider',{name:'Slide to download résumé'})).toBeVisible();
 });
