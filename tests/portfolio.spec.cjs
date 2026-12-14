@@ -204,13 +204,13 @@ for (const fallback of [true,false]) {
         await page.mouse.up();
       });
       expect(total).toBe(1);
-      const native = await slider.evaluate(el => el.matches('input[type=range]'));
       // The glass control stays in its Downloaded state for the current visit.
-      if (!native) {
+      if (!await slider.evaluate(el => el.matches('input[type=range]'))) {
         await expect(slider).toHaveAttribute('data-state','success');
         await visit(page);
+        await slider.scrollIntoViewIfNeeded();
       }
-      await check(() => slider.press(native ? 'End' : 'Enter'));
+      await check(() => slider.press('End'));
       expect(total).toBe(2);
     });
   });

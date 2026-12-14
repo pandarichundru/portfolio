@@ -115,13 +115,21 @@
     wire('mailBtn', email ? `mailto:${email}` : '', false);
     wire('linkedinBtn', linkedin, true);
     const slider = sec.querySelector('.slide-fallback input');
+    function downloadResume() {
+      if (!resume) return;
+      const link = document.createElement('a');
+      link.href = resume;
+      link.download = '';
+      link.click();
+    }
+    // Firefox can suppress a second change at the same endpoint after a drag.
+    slider.addEventListener('keydown', event => {
+      if (event.key !== 'End' || event.ctrlKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      if (!event.repeat) downloadResume();
+    });
     slider.addEventListener('change', () => {
-      if (slider.valueAsNumber >= 95 && resume) {
-        const link = document.createElement('a');
-        link.href = resume;
-        link.download = '';
-        link.click();
-      }
+      if (slider.valueAsNumber >= 95) downloadResume();
       slider.value = '0';
     });
 
