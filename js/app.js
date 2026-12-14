@@ -32,31 +32,54 @@
       });
     }
 
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved && ['system', 'light', 'dark'].includes(saved)) {
-        const radio = themeSeg.querySelector(`input[value="${saved}"]`);
-        if (radio) radio.checked = true;
-        setThemeAttr(saved);
-      }
-    } catch (_) {}
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const palette = (mode) => mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
+    const selected = () => themeSeg.querySelector(':checked').value;
+    const initial = root.dataset.theme || 'system';
+    themeSeg.querySelector(`input[value="${initial}"]`).checked = true;
+    setThemeAttr(initial);
 
+    function save(mode) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, mode);
+        localStorage.removeItem('ec.theme');
+      } catch (_) {}
+    }
+    if (initial !== 'system') save(initial);
+
+    // Use the same change event as the visible three-way control and T.
+    const syncSwitch = window.PortfolioThemeSwitchInit?.(
+      document.getElementById('themeSwitch'), palette(initial), (mode) => {
+        const radio = themeSeg.querySelector(`input[value="${mode}"]`);
+        if (radio.checked) return;
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    );
+    system.addEventListener('change', () => {
+      if (selected() === 'system') syncSwitch?.(palette('system'));
+    });
+
+    let revision = 0;
     function applyTheme(mode) {
-      const commit = () => setThemeAttr(mode);
-      const G = window.PortfolioGlass;
-      if (G && G.ready && !Motion.reduce && G.turnTheme(mode, commit)) {
-        /* the kit's sweep turns the page and calls commit behind the band */
-      } else if (!Motion.reduce && document.startViewTransition) {
-        document.startViewTransition(commit);
-      } else {
-        commit();
-      }
-      try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch (_) {}
+      const request = ++revision;
+      syncSwitch?.(palette(mode));
+      save(mode);
+      // The glass sweep also calls its callback if it can't start. Only the
+      // latest selection may commit, once, even on rapid successive changes.
+      let committed = false;
+      const commit = () => {
+        if (committed || request !== revision) return;
+        committed = true;
+        setThemeAttr(mode);
+      };
+      const glass = window.PortfolioGlass;
+      if (!Motion.reduce && glass?.ready && (glass.turnTheme(mode, commit) || committed)) return;
+      if (!Motion.reduce && document.startViewTransition) document.startViewTransition(commit);
+      else commit();
     }
 
-    if (window.PortfolioSegmentedInit) {
-      window.PortfolioSegmentedInit(themeSeg, (mode) => applyTheme(mode));
-    }
+    window.PortfolioSegmentedInit(themeSeg, applyTheme);
   }
 
   /* ---------- Glass toast ---------- */
