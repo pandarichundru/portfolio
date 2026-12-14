@@ -329,7 +329,7 @@
             ],
             {
               duration: 440,
-              delay: Math.min(idx * 45, 160),
+              delay: idx * 70,
               easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
               fill: 'backwards',
             }

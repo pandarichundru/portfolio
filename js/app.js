@@ -168,12 +168,18 @@
     // A view timeline rewinds when scrolling back. Only animate the first
     // entrance from below, leaving content visible even if observation fails.
     const targets = document.querySelectorAll(
-      '.sec-h > div:first-child, .about .cols > div, .stats > div, .skills li, .contact h2, .contact p, .contact-field'
+      '.sec-h > div:first-child, .projects > .proj, .about .cols > div, .stats > div, .skills li, .contact h2, .contact p, .contact-field'
     );
     const obs = new IntersectionObserver((entries) => {
+      let project = 0;
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          if (entry.boundingClientRect.top > 0) entry.target.classList.add('revealed');
+          if (entry.boundingClientRect.top > 0 && !Motion.reduce) {
+            if (entry.target.matches('.proj')) {
+              entry.target.style.setProperty('--reveal-delay', `${project++ * 70}ms`);
+            }
+            entry.target.classList.add('revealed');
+          }
           obs.unobserve(entry.target);
         }
       }

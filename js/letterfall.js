@@ -101,7 +101,10 @@
     let accColor = [1.0, 90 / 255, 54 / 255];
     // Calm zones: letters fade near the headline, intro and buttons so they never compete with them.
     const QUIET_MAX = 16;
-    const QUIET_FADE = 130;
+    // Portrait screens need enough vertical range for the far ridge to
+    // clear the heading. Keep glyph size and horizontal travel unchanged.
+    let portraitLift = 1;
+    let quietFade = 130;
     const quietData = new Float32Array(QUIET_MAX * 4);
     let quietN = 0;
     let glyphCss = 'rgb(20,19,15)';
@@ -185,6 +188,8 @@
         uniform vec2 uPointer;
         uniform vec4 uQuiet[16];
         uniform int uQuietN;
+        uniform float uQuietFade;
+        uniform float uPortraitLift;
 
         out vec2 vUv;
         out float vAlpha;
@@ -229,9 +234,10 @@
           float focal = min(uRes.x, uRes.y * 1.38) * 1.06;
           float size = clamp((focal * 2.35) / zz, 3.5, 46.0) * (1.34 + arc * 0.22);
 
+          float elevation = focal * (yy - 5.2) / zz;
           vec2 center = vec2(
             uRes.x * 0.5 + focal * x / zz,
-            uRes.y * 0.54 - focal * (yy - 5.2) / zz
+            uRes.y * 0.54 - elevation * (elevation > 0.0 ? uPortraitLift : 1.0)
           );
 
           vec2 local = aQuad;
@@ -256,7 +262,7 @@
             if (i >= uQuietN) break;
             vec4 q = uQuiet[i];
             vec2 d = vec2(max(max(q.x - center.x, 0.0), center.x - q.z), max(max(q.y - center.y, 0.0), center.y - q.w));
-            quiet = min(quiet, mix(0.07, 1.0, smoothstep(0.0, 130.0, length(d))));
+            quiet = min(quiet, mix(0.07, 1.0, smoothstep(0.0, uQuietFade, length(d))));
           }
           vAlpha = min(fog * heightShade, 0.8) * quiet;
           vAccent = clamp(aMeta.y * (0.45 + arc * 0.55), 0.0, 1.0);
@@ -338,6 +344,8 @@
         pointer: gl.getUniformLocation(program, 'uPointer'),
         quiet: gl.getUniformLocation(program, 'uQuiet'),
         quietN: gl.getUniformLocation(program, 'uQuietN'),
+        quietFade: gl.getUniformLocation(program, 'uQuietFade'),
+        portraitLift: gl.getUniformLocation(program, 'uPortraitLift'),
         color: gl.getUniformLocation(program, 'uColor'),
         accent: gl.getUniformLocation(program, 'uAccent'),
       };
@@ -380,6 +388,8 @@
           gl.uniform2f(uniforms.pointer, smoothMouseX, smoothMouseY);
           gl.uniform4fv(uniforms.quiet, quietData);
           gl.uniform1i(uniforms.quietN, quietN);
+          gl.uniform1f(uniforms.quietFade, quietFade);
+          gl.uniform1f(uniforms.portraitLift, portraitLift);
           gl.uniform3f(uniforms.color, glyphColor[0], glyphColor[1], glyphColor[2]);
           gl.uniform3f(uniforms.accent, accColor[0], accColor[1], accColor[2]);
           const activeCount = Math.max(200, Math.round(totalCount * qualityFactor));
@@ -421,7 +431,7 @@
         const o = i * 4;
         const dx = Math.max(quietData[o] - x, 0, x - quietData[o + 2]);
         const dy = Math.max(quietData[o + 1] - y, 0, y - quietData[o + 3]);
-        const t = Math.min(1, Math.hypot(dx, dy) / QUIET_FADE);
+        const t = Math.min(1, Math.hypot(dx, dy) / quietFade);
         f = Math.min(f, 0.07 + 0.93 * (t * t * (3 - 2 * t)));
       }
       return f;
@@ -451,7 +461,7 @@
           last.t = Math.min(last.t, b.t); last.b = Math.max(last.b, b.b);
         } else lines.push({ ...b });
       }
-      const pad = 14;
+      const pad = hr.width <= 600 ? 6 : 14;
       quietN = Math.min(QUIET_MAX, lines.length);
       for (let i = 0; i < quietN; i++) {
         const q = lines[i];
@@ -466,6 +476,8 @@
       measureQuiet();
       W = Math.max(1, hero.clientWidth);
       H = Math.max(1, hero.clientHeight);
+      quietFade = W <= 600 ? 58 : 130;
+      portraitLift = W <= 600 ? Motion.clamp(1.12 * H / W, 1, 2.5) : 1;
       const tier = Motion.getDeviceTier();
       const maxDpr = tier === 'high' ? 1.85 : tier === 'medium' ? 1.5 : 1.25;
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr) * (qualityFactor < 0.75 ? 0.85 : 1);
@@ -528,7 +540,8 @@
         if (alpha <= 0.015) continue;
 
         const px = W * 0.5 + (focal * x1) / zz;
-        const py = H * 0.54 - (focal * (yy - 5.2)) / zz;
+        const elevation = (focal * (yy - 5.2)) / zz;
+        const py = H * 0.54 - elevation * (elevation > 0 ? portraitLift : 1);
         if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
 
         const size = Math.min(44, Math.max(4, Math.round(((focal * 2.35) / zz) * (1.22 + arc * 0.2))));

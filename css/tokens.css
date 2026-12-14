@@ -37,12 +37,15 @@
 
   /* Accent (Alex Rivera vermilion + WCAG AA text variant) */
   --acc: #ff5a36;
+  --display-accent: #f04a24;
+  --primary-ink: #14130f;
+  --category-weight: 62%;
   --acc-text: #b9361e;
   --acc-soft: rgba(255, 90, 54, 0.12);
 
   /* Clear Liquid Glass Tokens (Transparent center, crisp specular bezel) */
-  --glass-clear: rgba(255, 255, 255, 0.08);
-  --glass-tint: rgba(243, 241, 236, 0.18);
+  --glass-clear: rgba(255, 253, 248, 0.16);
+  --glass-tint: rgba(255, 253, 248, 0.22);
   --glass-fallback-bg: rgba(255, 253, 248, 0.56);
   --glass-edge-hi: rgba(255, 255, 255, 0.94);
   --glass-edge-mid: rgba(255, 255, 255, 0.42);
@@ -102,6 +105,7 @@
   --fs-display-lg: clamp(44px, 7.2vw, 102px);
 
   /* Radius scale */
+  --radius-xs: 6px;
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-card: 24px;
@@ -125,12 +129,13 @@
     inset -1px 0 0 rgba(120, 140, 255, 0.32),
     inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
   --glass-fill: linear-gradient(
-    180deg,
+    145deg,
     color-mix(in srgb, var(--card) 80%, transparent) 0%,
     color-mix(in srgb, var(--card) 38%, transparent) 100%
   );
-  --panel-fill: linear-gradient(
-    135deg,
+  --panel-fill:
+    radial-gradient(70% 65% at 0 0, rgb(255 253 248 / 75%), transparent),
+    linear-gradient(135deg,
     color-mix(in srgb, var(--card) 78%, transparent),
     color-mix(in srgb, var(--card) 30%, transparent) 55%,
     color-mix(in srgb, var(--ca, var(--acc)) 9%, transparent)
@@ -162,6 +167,8 @@
   --glyph: var(--ink);
 
   --acc: #ff6240;
+  --display-accent: var(--acc);
+  --category-weight: 56%;
   --acc-text: #ff8a70;
   --acc-soft: rgba(255, 98, 64, 0.16);
 
@@ -202,6 +209,8 @@
     --glyph: var(--ink);
 
     --acc: #ff6240;
+    --display-accent: var(--acc);
+    --category-weight: 56%;
     --acc-text: #ff8a70;
     --acc-soft: rgba(255, 98, 64, 0.16);
 
