@@ -306,7 +306,7 @@ body::before {
 .sheet.open a:nth-child(2) { transition-delay: 0.20s; }
 .sheet.open a:nth-child(3) { transition-delay: 0.26s; }
 .sheet.open a:nth-child(4) { transition-delay: 0.32s; }
-.sheet a.on, .sheet a:hover, .sheet a:focus-visible { color: var(--acc); font-style: italic; }
+.sheet a.on, .sheet a:hover, .sheet a:focus-visible { color: var(--display-accent); font-style: italic; }
 .sheet a:focus-visible { border-radius: var(--radius-pill); outline-offset: 6px; }
 
 /* ==========================================================================
@@ -493,7 +493,7 @@ body::before {
   scale: 0.975;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25), 0 1px 0 var(--line-strong), 0 4px 10px -6px var(--glass-shadow);
 }
-.btn.is-copied { background: var(--acc); color: #fff; }
+.btn.is-copied { background: var(--acc); color: var(--primary-ink); }
 
 /* Secondary: clear glass */
 .btn:not(.solid) { color: var(--ink); }
@@ -511,7 +511,7 @@ body::before {
 }
 .btn.ghost:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); transform: none; box-shadow: none; }
 .btn.ghost:active { transform: none; box-shadow: none; }
-.btn.ghost.is-copied { background: var(--acc); color: #fff; }
+.btn.ghost.is-copied { background: var(--acc); color: var(--primary-ink); }
 
 /* ==========================================================================
    Section layout
