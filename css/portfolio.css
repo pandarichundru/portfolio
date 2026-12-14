@@ -212,3 +212,9 @@ html .work-tools .public-only input:focus-visible { outline: 2px solid var(--ink
 @media (prefers-reduced-transparency: reduce) {
   .work-tools, #sort, .finder label, .case-copy, .contact-field { background: var(--card); }
 }
+.proj h3 a .link-arrow { font-size: 20px; align-self: flex-start; margin-top: .28em; }
+.proj h3 a .link-arrow .icon { width: 20px; height: 20px; }
+@media (hover:hover) and (min-width:1100px) {
+  .proj--feature h3 { font-size: clamp(56px, 5.45vw, 80px); }
+}
+.gl-ready .motion-control.gl-source { display: none; }

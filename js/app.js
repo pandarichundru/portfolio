@@ -227,7 +227,16 @@
     initScrollReveals();
     // The terrain already tested WebGL2. Avoid downloading the component
     // bundle on the Canvas path. Its own entry point mounts exactly once.
-    const ready = () => window.dispatchEvent(new Event('portfolio-ready'));
+    const ready = () => {
+      const motion = document.querySelector('.motion-control.gl-source');
+      if (motion) motion.inert = true;
+      // The glass accordion visually hides the selected trigger. Keep its
+      // name available in the heading list when its panel is expanded.
+      document.querySelectorAll('#gl-toolkit [data-glass-accordion-heading]').forEach(heading => {
+        heading.setAttribute('aria-label', heading.textContent.trim());
+      });
+      window.dispatchEvent(new Event('portfolio-ready'));
+    };
     if (document.getElementById('top').dataset.renderer === 'webgl2'
         && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
       const script = document.createElement('script');

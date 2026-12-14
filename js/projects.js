@@ -247,8 +247,8 @@
       const gridRectBefore = grid.getBoundingClientRect();
       const beforeRects = new Map();
 
+      cards.forEach(clearInlineCardMotion);
       for (const c of cards) {
-        clearInlineCardMotion(c);
         if (!c.hidden) {
           beforeRects.set(c, c.getBoundingClientRect());
         }
@@ -278,16 +278,16 @@
       } else {
         // Lock grid height from before -> after so page below never jumps abruptly
         const beforeH = gridRectBefore.height;
-        grid.style.minHeight = `${beforeH}px`;
 
         // Set final hidden states for layout calculation
         for (const c of exiting) c.hidden = true;
         for (const c of entering) c.hidden = false;
         for (const c of staying) c.hidden = false;
 
-        // Measure target height
-        grid.style.minHeight = '';
-        const targetH = grid.getBoundingClientRect().height;
+        // Read all final bounds before moving any of the departing cards.
+        const gridRectAfter = grid.getBoundingClientRect();
+        const targetH = gridRectAfter.height;
+        const finalRects = new Map(staying.map(c => [c, c.getBoundingClientRect()]));
         grid.style.minHeight = `${beforeH}px`;
 
         // Animate grid height smoothly
@@ -300,7 +300,6 @@
         };
 
         // Temporarily re-show exiting cards as absolute overlays at their pre-filter coordinates
-        const gridRectAfter = grid.getBoundingClientRect();
         for (const c of exiting) {
           const oldR = beforeRects.get(c);
           c.hidden = false;
@@ -332,7 +331,7 @@
         // FLIP staying cards smoothly into new positions
         for (const c of staying) {
           const oldR = beforeRects.get(c);
-          const nextR = c.getBoundingClientRect();
+          const nextR = finalRects.get(c);
           const dx = oldR.left - nextR.left;
           const dy = oldR.top - nextR.top;
           if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
@@ -467,8 +466,8 @@
         button.type = 'button';
         button.textContent = kind + ' · ' + label;
         button.addEventListener('click', () => {
-          results.hidden = true;
           search.focus({preventScroll: true});
+          results.hidden = true;
           action();
         });
         item.append(button);
@@ -511,7 +510,8 @@
         const options = [search, ...results.querySelectorAll('button')];
         const step = e.key === 'ArrowDown' ? 1 : -1;
         e.preventDefault();
-        options[(options.indexOf(e.target) + step + options.length) % options.length].focus();
+        const next = options[(options.indexOf(e.target) + step + options.length) % options.length];
+        next.focus();
       }
     });
 

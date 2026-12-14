@@ -109,13 +109,17 @@ window.PortfolioCasesInit = function initCases(grid, cards) {
       observer.disconnect();
       const close = panel.querySelector('[data-slot="dialog-close"]');
       state.panel = panel;
+      panel.querySelector('.case-copy')?.remove();
       close.after(share(path));
       state.close = () => close.click();
       observer.observe(panel.parentElement, {childList:true});
       observer.observe(panel, {attributes:true, attributeFilter:['data-open']});
       if (location.pathname !== path) state.close();
     });
-    observer.observe(document.body, {childList: true, subtree: true});
+    // Forward can reuse a closing portal without inserting a new node.
+    observer.observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['data-open'],
+    });
     window.PortfolioGlass.openCase({
       ...data, cat: card.dataset.cat,
       sections: Array.from(template.content.children, node => ({h:node.dataset.h, html:node.outerHTML})),
