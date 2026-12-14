@@ -59,7 +59,7 @@
   }
 
   function init() {
-    const hero = document.getElementById('terrainStage');
+    const hero = document.getElementById('top');
     const motionInput = document.getElementById('motionToggle');
     let cv = document.getElementById('terrain');
     if (!hero || !cv) return;
@@ -82,6 +82,7 @@
     let pitch = 0.6;
     let inertiaYaw = 0;
     let inertiaPitch = 0;
+    let dragPointer = null;
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
@@ -100,7 +101,10 @@
     let accColor = [1.0, 90 / 255, 54 / 255];
     // Calm zones: letters fade near the headline, intro and buttons so they never compete with them.
     const QUIET_MAX = 16;
-    const QUIET_FADE = 130;
+    // Portrait screens need enough vertical range for the far ridge to
+    // clear the heading. Keep glyph size and horizontal travel unchanged.
+    let portraitLift = 1;
+    let quietFade = 130;
     const quietData = new Float32Array(QUIET_MAX * 4);
     let quietN = 0;
     let glyphCss = 'rgb(20,19,15)';
@@ -184,6 +188,8 @@
         uniform vec2 uPointer;
         uniform vec4 uQuiet[16];
         uniform int uQuietN;
+        uniform float uQuietFade;
+        uniform float uPortraitLift;
 
         out vec2 vUv;
         out float vAlpha;
@@ -228,9 +234,10 @@
           float focal = min(uRes.x, uRes.y * 1.38) * 1.06;
           float size = clamp((focal * 2.35) / zz, 3.5, 46.0) * (1.34 + arc * 0.22);
 
+          float elevation = focal * (yy - 5.2) / zz;
           vec2 center = vec2(
             uRes.x * 0.5 + focal * x / zz,
-            uRes.y * 0.54 - focal * (yy - 5.2) / zz
+            uRes.y * 0.54 - elevation * (elevation > 0.0 ? uPortraitLift : 1.0)
           );
 
           vec2 local = aQuad;
@@ -255,7 +262,7 @@
             if (i >= uQuietN) break;
             vec4 q = uQuiet[i];
             vec2 d = vec2(max(max(q.x - center.x, 0.0), center.x - q.z), max(max(q.y - center.y, 0.0), center.y - q.w));
-            quiet = min(quiet, mix(0.07, 1.0, smoothstep(0.0, 130.0, length(d))));
+            quiet = min(quiet, mix(0.07, 1.0, smoothstep(0.0, uQuietFade, length(d))));
           }
           vAlpha = min(fog * heightShade, 0.8) * quiet;
           vAccent = clamp(aMeta.y * (0.45 + arc * 0.55), 0.0, 1.0);
@@ -337,6 +344,8 @@
         pointer: gl.getUniformLocation(program, 'uPointer'),
         quiet: gl.getUniformLocation(program, 'uQuiet'),
         quietN: gl.getUniformLocation(program, 'uQuietN'),
+        quietFade: gl.getUniformLocation(program, 'uQuietFade'),
+        portraitLift: gl.getUniformLocation(program, 'uPortraitLift'),
         color: gl.getUniformLocation(program, 'uColor'),
         accent: gl.getUniformLocation(program, 'uAccent'),
       };
@@ -379,6 +388,8 @@
           gl.uniform2f(uniforms.pointer, smoothMouseX, smoothMouseY);
           gl.uniform4fv(uniforms.quiet, quietData);
           gl.uniform1i(uniforms.quietN, quietN);
+          gl.uniform1f(uniforms.quietFade, quietFade);
+          gl.uniform1f(uniforms.portraitLift, portraitLift);
           gl.uniform3f(uniforms.color, glyphColor[0], glyphColor[1], glyphColor[2]);
           gl.uniform3f(uniforms.accent, accColor[0], accColor[1], accColor[2]);
           const activeCount = Math.max(200, Math.round(totalCount * qualityFactor));
@@ -420,7 +431,7 @@
         const o = i * 4;
         const dx = Math.max(quietData[o] - x, 0, x - quietData[o + 2]);
         const dy = Math.max(quietData[o + 1] - y, 0, y - quietData[o + 3]);
-        const t = Math.min(1, Math.hypot(dx, dy) / QUIET_FADE);
+        const t = Math.min(1, Math.hypot(dx, dy) / quietFade);
         f = Math.min(f, 0.07 + 0.93 * (t * t * (3 - 2 * t)));
       }
       return f;
@@ -430,7 +441,16 @@
       const hr = hero.getBoundingClientRect();
       const boxes = [];
       const add = (b) => { if (b.width > 2 && b.height > 2) boxes.push({ l: b.left, t: b.top, r: b.right, b: b.bottom }); };
-      hero.querySelectorAll('ec-theme-switch, .stage-controls').forEach(el => add(el.getBoundingClientRect()));
+      hero.querySelectorAll('.in .eyebrow, .in h1, .in p').forEach((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        [...range.getClientRects()].forEach(add);
+      });
+      const row = hero.querySelector('.in .row');
+      if (row) {
+        const rs = [...row.children].map((c) => c.getBoundingClientRect());
+        if (rs.length) boxes.push({ l: Math.min(...rs.map((b) => b.left)), t: Math.min(...rs.map((b) => b.top)), r: Math.max(...rs.map((b) => b.right)), b: Math.max(...rs.map((b) => b.bottom)) });
+      }
       // merge fragments that sit on the same line
       boxes.sort((a, b) => a.t - b.t || a.l - b.l);
       const lines = [];
@@ -441,7 +461,7 @@
           last.t = Math.min(last.t, b.t); last.b = Math.max(last.b, b.b);
         } else lines.push({ ...b });
       }
-      const pad = 14;
+      const pad = hr.width <= 600 ? 6 : 14;
       quietN = Math.min(QUIET_MAX, lines.length);
       for (let i = 0; i < quietN; i++) {
         const q = lines[i];
@@ -456,6 +476,8 @@
       measureQuiet();
       W = Math.max(1, hero.clientWidth);
       H = Math.max(1, hero.clientHeight);
+      quietFade = W <= 600 ? 58 : 130;
+      portraitLift = W <= 600 ? Motion.clamp(1.12 * H / W, 1, 2.5) : 1;
       const tier = Motion.getDeviceTier();
       const maxDpr = tier === 'high' ? 1.85 : tier === 'medium' ? 1.5 : 1.25;
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr) * (qualityFactor < 0.75 ? 0.85 : 1);
@@ -518,7 +540,8 @@
         if (alpha <= 0.015) continue;
 
         const px = W * 0.5 + (focal * x1) / zz;
-        const py = H * 0.54 - (focal * (yy - 5.2)) / zz;
+        const elevation = (focal * (yy - 5.2)) / zz;
+        const py = H * 0.54 - elevation * (elevation > 0 ? portraitLift : 1);
         if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
 
         const size = Math.min(44, Math.max(4, Math.round(((focal * 2.35) / zz) * (1.22 + arc * 0.2))));
@@ -621,7 +644,7 @@
     new MutationObserver(() => {
       refreshPalette();
       paint();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ec-theme'] });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
       refreshPalette();
@@ -644,26 +667,40 @@
       reconcile();
     });
 
-    hero.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || e.target.closest('a, button, input, label, ec-theme-switch')) return;
+    function beginDrag(id) {
       dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
       inertiaYaw = 0;
       inertiaPitch = 0;
       document.body.classList.add('orbiting');
-      try { hero.setPointerCapture(e.pointerId); } catch (_) {}
+      try { hero.setPointerCapture(id); } catch (_) {}
+    }
+
+    hero.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0 || e.target.closest('a, button, input, label')) return;
+      dragPointer = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (e.pointerType !== 'touch') beginDrag(e.pointerId);
     });
 
     hero.addEventListener('pointermove', (e) => {
       if (!Motion.reduce && e.pointerType === 'mouse') {
-        const bounds = hero.getBoundingClientRect();
-        targetMouseX = ((e.clientX - bounds.left) / W - 0.5) * 2;
-        targetMouseY = ((e.clientY - bounds.top) / H - 0.5) * 2;
+        targetMouseX = (e.clientX / W - 0.5) * 2;
+        targetMouseY = (e.clientY / H - 0.5) * 2;
       }
-      if (!dragging) return;
+      if (e.pointerId !== dragPointer) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
+      // Native pan-y cancels the pointer *after* its first move. Don't feed
+      // that move into the camera or its inertia until horizontal intent wins.
+      if (!dragging) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+        if (Math.abs(dx) <= Math.abs(dy)) {
+          dragPointer = null;
+          return;
+        }
+        beginDrag(e.pointerId);
+      }
       lastX = e.clientX;
       lastY = e.clientY;
       yaw -= dx * 0.0058;
@@ -673,8 +710,13 @@
       if (paused) paint();
     }, { passive: true });
 
-    const endDrag = () => {
+    const endDrag = (e) => {
+      if (e.type !== 'blur' && e.pointerId !== dragPointer) return;
+      // A child can lose its implicit touch capture when the hero takes over.
+      if (e.type === 'lostpointercapture' && e.target !== hero) return;
+      dragPointer = null;
       if (!dragging) return;
+      if (e.type !== 'pointerup') inertiaYaw = inertiaPitch = 0;
       dragging = false;
       document.body.classList.remove('orbiting');
     };

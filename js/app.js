@@ -1,130 +1,220 @@
+/* ==========================================================================
+   Main Application Coordinator
+   - Initializes Theme Switcher, Liquid Glass Engine, Navigation, Cursor,
+     Letterfall Engine, Project Filtering, Contact Actions & Scroll Reveals
+   ========================================================================== */
 (() => {
-  const byId = id => document.getElementById(id);
-  const search = byId('searchDialog');
-  const box = byId('searchBox');
-  const results = byId('searchResults');
-  const planner = byId('planDialog');
+  'use strict';
 
-  function showSearch() {
-    if (search.open) return;
-    box.value = '';
-    renderResults();
-    search.showModal();
-    box.focus();
-  }
-  const entries = [];
-  for (const card of document.querySelectorAll('#projects .proj')) {
-    entries.push({ group: 'Work', label: card.querySelector('template').dataset.title,
-      words: card.querySelector('.meta').textContent, open: () => card.querySelector('.case-btn').click() });
-  }
-  for (const details of document.querySelectorAll('.skill-group')) {
-    const group = details.querySelector('summary').textContent;
-    for (const skill of details.querySelectorAll('li')) {
-      entries.push({group: 'Toolkit', label: skill.textContent, words: group, open: () => {
-        details.open = true;
-        location.hash = 'about';
-        details.scrollIntoView({block: 'center'});
-        details.querySelector('summary').focus({preventScroll: true});
-      }});
+  const Motion = window.PortfolioMotion;
+  const THEME_STORAGE_KEY = 'pc-portfolio-theme';
+
+  function initTheme() {
+    const root = document.documentElement;
+    const themeSeg = document.getElementById('themeSeg');
+    if (!themeSeg) return;
+
+    const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+    const metaDefaults = metas.map((m) => [m.content, m.media]);
+
+    function setThemeAttr(mode) {
+      if (mode === 'system') root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', mode);
+      // Keep the browser chrome colour in step with a manual theme choice.
+      metas.forEach((m, i) => {
+        if (mode === 'light' || mode === 'dark') {
+          m.media = 'all';
+          m.content = mode === 'dark' ? '#0c0c10' : '#f3f1ec';
+        } else {
+          m.content = metaDefaults[i][0];
+          m.media = metaDefaults[i][1];
+        }
+      });
     }
-  }
-  for (const link of document.querySelectorAll('#nav a')) {
-    entries.push({group: 'Pages', label: link.textContent, words: '', open: () => {
-      link.click();
-      document.getElementById(link.dataset.t).focus({preventScroll: true});
-    }});
-  }
-  function renderResults() {
-    results.replaceChildren();
-    const query = box.value.trim().toLowerCase();
-    let group;
-    for (const entry of entries) {
-      if (!(entry.label + ' ' + entry.words).toLowerCase().includes(query)) continue;
-      if (group !== entry.group) {
-        group = entry.group;
-        const heading = document.createElement('h3');
-        heading.textContent = group;
-        results.append(heading);
+
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const palette = (mode) => mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
+    const selected = () => themeSeg.querySelector(':checked').value;
+    const initial = root.dataset.theme || 'system';
+    themeSeg.querySelector(`input[value="${initial}"]`).checked = true;
+    setThemeAttr(initial);
+
+    function save(mode) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, mode);
+        localStorage.removeItem('ec.theme');
+      } catch (_) {}
+    }
+    if (initial !== 'system') save(initial);
+
+    // Use the same change event as the visible three-way control and T.
+    const syncSwitch = window.PortfolioThemeSwitchInit?.(
+      document.getElementById('themeSwitch'), palette(initial), (mode) => {
+        const radio = themeSeg.querySelector(`input[value="${mode}"]`);
+        if (radio.checked) return;
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
       }
-      const result = document.createElement('button');
-      result.type = 'button';
-      result.textContent = entry.label;
-      result.addEventListener('click', () => { search.close(); entry.open(); });
-      results.append(result);
+    );
+    system.addEventListener('change', () => {
+      if (selected() === 'system') syncSwitch?.(palette('system'));
+    });
+
+    let revision = 0;
+    function applyTheme(mode) {
+      const request = ++revision;
+      syncSwitch?.(palette(mode));
+      save(mode);
+      // The glass sweep also calls its callback if it can't start. Only the
+      // latest selection may commit, once, even on rapid successive changes.
+      let committed = false;
+      const commit = () => {
+        if (committed || request !== revision) return;
+        committed = true;
+        setThemeAttr(mode);
+      };
+      const glass = window.PortfolioGlass;
+      if (!Motion.reduce && glass?.ready && (glass.turnTheme(mode, commit) || committed)) return;
+      if (!Motion.reduce && document.startViewTransition) document.startViewTransition(commit);
+      else commit();
     }
-    if (!results.children.length) results.textContent = 'No matching projects, skills or pages.';
-    results.scrollTop = 0;
+
+    window.PortfolioSegmentedInit(themeSeg, applyTheme);
   }
-  byId('openSearch').addEventListener('click', showSearch);
-  box.addEventListener('input', renderResults);
-  search.addEventListener('keydown', event => {
-    const buttons = [...results.querySelectorAll('button')];
-    if (!buttons.length) return;
-    if (event.key === 'Enter' && event.target === box) {
-      event.preventDefault();
-      buttons[0].click();
-    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const i = buttons.indexOf(document.activeElement);
-      const delta = event.key === 'ArrowDown' ? 1 : -1;
-      buttons[(i < 0 && delta < 0) ? buttons.length - 1 : (i + delta + buttons.length) % buttons.length].focus();
-    }
-  });
 
-  byId('planBtn').addEventListener('click', () => planner.showModal());
-  const draft = byId('draftText');
-  const planForm = byId('planForm');
-  planForm.addEventListener('input', () => { byId('draftResult').hidden = true; });
-  planForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const fields = new FormData(planForm);
-    const topic = fields.get('topic').trim();
-    const time = fields.get('time');
-    const when = time && new Date(time).toLocaleString(undefined, {dateStyle: 'long', timeStyle: 'long'});
-    draft.value = 'Hi Pandari, I’m ' + fields.get('sender').trim() + '. ' +
-      (topic ? 'I’d like to talk about ' + topic + '.' : 'I’d like to connect.') +
-      (when ? ' Would ' + when + ' work for a conversation?' : '');
-    byId('emailDraft').href = byId('mailBtn').href + '?subject=Conversation&body=' + encodeURIComponent(draft.value);
-    byId('draftResult').hidden = false;
-    draft.focus();
-  });
-
-  async function copy(value, success, fallback) {
-    try {
-      await navigator.clipboard.writeText(value);
-      EclipseUI.toast(success);
-    } catch { EclipseUI.toast(fallback); }
+  /* ---------- Glass toast ---------- */
+  let toastTimer = 0;
+  function toast(msg) {
+    if (window.PortfolioGlass && window.PortfolioGlass.ready) { window.PortfolioGlass.toast(msg); return; }
+    const t = document.getElementById('toast');
+    if (!t) return;
+    clearTimeout(toastTimer);
+    t.textContent = msg;
+    t.classList.add('show');
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
-  byId('copyDraft').addEventListener('click', () => {
-    draft.select();
-    copy(draft.value, 'Draft copied.', 'Select and copy the draft above.');
-  });
-  byId('copyBtn').addEventListener('click', () => {
-    copy(byId('githubLink').href, 'GitHub link copied.', 'Select and copy the GitHub link beside the button.');
-  });
 
-  document.addEventListener('keydown', event => {
-    if (event.repeat || event.altKey || event.defaultPrevented || document.querySelector('dialog[open]') ||
-        document.body.classList.contains('menu-open')) return;
-    const key = event.key.toLowerCase();
-    const command = event.ctrlKey || event.metaKey;
-    const editing = event.target.closest('textarea,select,[contenteditable=true],input:not([type=radio]):not([type=checkbox])');
-    if ((command && key === 'k') || (!command && !editing && key === '/')) {
-      event.preventDefault();
-      showSearch();
-      return;
+  function cycleSeg(segId, label) {
+    const seg = document.getElementById(segId);
+    if (!seg) return;
+    const radios = [...seg.querySelectorAll('input[type="radio"]')];
+    const idx = Math.max(0, radios.findIndex((r) => r.checked));
+    const next = radios[(idx + 1) % radios.length];
+    next.checked = true;
+    next.dispatchEvent(new Event('change', { bubbles: true }));
+    toast(`${label}: ${next.nextElementSibling ? next.nextElementSibling.textContent : next.value}`);
+  }
+
+  function initShortcuts() {
+    window.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || e.repeat) return;
+      if (e.target.closest && e.target.closest('textarea, select, [contenteditable], input:not([type="radio"]):not([type="checkbox"])')) return;
+      if (document.body.classList.contains('menu-open') || document.querySelector('dialog[open]')) return;
+      const k = e.key.toLowerCase();
+      if (k === 't') cycleSeg('themeSeg', 'Theme');
+      else if (k === 'f') cycleSeg('filterSeg', 'Filter');
+      else if (e.key === '?') toast('Shortcuts: T changes theme, F cycles the project filter');
+    });
+  }
+
+  /* ---------- Contact options live in data-* attributes on #contact ---------- */
+  function initContact() {
+    const sec = document.getElementById('contact');
+    if (!sec) return;
+    const { email, linkedin, resume } = sec.dataset;
+    const wire = (id, href, ext) => {
+      const a = document.getElementById(id);
+      if (!a || !href) return;
+      a.href = href;
+      if (ext) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.hidden = false;
+    };
+    wire('mailBtn', email ? `mailto:${email}` : '', false);
+    wire('linkedinBtn', linkedin, true);
+    wire('resumeBtn', resume, true);
+  }
+
+  function initCopyLink() {
+    const copyBtn = document.getElementById('copyBtn');
+    const copyStatus = document.getElementById('copyStatus');
+    const labelSpan = copyBtn ? copyBtn.querySelector('.btn-label') : null;
+    if (!copyBtn || !copyStatus) return;
+
+    let timer = 0;
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.copy || 'https://github.com/pandarichundru');
+        ok = true;
+      } catch (_) {}
+
+      clearTimeout(timer);
+      copyBtn.classList.toggle('is-copied', ok);
+      if (labelSpan) labelSpan.textContent = ok ? 'Copied ✓' : 'Copy link';
+      copyStatus.textContent = ok
+        ? 'GitHub profile link copied to clipboard.'
+        : 'Copy blocked here. Select github.com/pandarichundru above instead.';
+
+      timer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        if (labelSpan) labelSpan.textContent = 'Copy link';
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+  }
+
+  function initScrollReveals() {
+    if (Motion.reduce || !('IntersectionObserver' in window)) return;
+    // A view timeline rewinds when scrolling back. Only animate the first
+    // entrance from below, leaving content visible even if observation fails.
+    const targets = document.querySelectorAll(
+      '.sec-h > div:first-child, .projects > .proj, .about .cols > div, .stats > div, .skills li, .contact h2, .contact p, .contact-field'
+    );
+    const obs = new IntersectionObserver((entries) => {
+      let project = 0;
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          if (entry.boundingClientRect.top > 0 && !Motion.reduce) {
+            if (entry.target.matches('.proj')) {
+              entry.target.style.setProperty('--reveal-delay', `${project++ * 70}ms`);
+            }
+            entry.target.classList.add('revealed');
+          }
+          obs.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach((el, idx) => {
+      if (el.matches('.skills li')) {
+        el.style.setProperty('--reveal-delay', `${Math.min((idx % 12) * 35, 350)}ms`);
+      } else if (el.matches('.stats > div')) {
+        el.style.setProperty('--reveal-delay', `${(idx % 3) * 70}ms`);
+      }
+      obs.observe(el);
+    });
+  }
+
+  function boot() {
+    document.documentElement.dataset.tier = Motion.getDeviceTier();
+    initTheme();
+    if (window.LiquidGlass) window.LiquidGlass.init();
+    if (window.PortfolioNavInit) window.PortfolioNavInit();
+    if (window.PortfolioProjectsInit) window.PortfolioProjectsInit();
+    if (window.PortfolioTerrainInit) window.PortfolioTerrainInit();
+    if (window.PortfolioCursorInit) window.PortfolioCursorInit();
+    initCopyLink();
+    initContact();
+    initShortcuts();
+    initScrollReveals();
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}), { once: true });
     }
-    if (command || editing) return;
-    const group = key === 't' ? byId('themeSeg') : key === 'f' ? byId('filterSeg') : null;
-    if (group) {
-      const radios = [...group.querySelectorAll('input')];
-      radios[(radios.findIndex(radio => radio.checked) + 1) % radios.length].click();
-      EclipseUI.toast(group.getAttribute('aria-label') + ' · ' + group.querySelector(':checked + span').textContent);
-    } else if (key === '?') {
-      EclipseUI.toast('T changes theme, F cycles the work filter, / opens search.');
-    }
-  });
-  window.PortfolioNavInit();
-  window.PortfolioTerrainInit();
-  window.PortfolioCursorInit();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
 })();

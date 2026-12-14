@@ -92,7 +92,7 @@
    * Ballistic particle burst shared by the hero nav and the segmented controls.
    * Pooled by a global cap so rapid clicks never pile up DOM nodes.
    */
-  const BURST_COLORS = ['#ac8963', '#dcc09b', '#a29a8e', '#e3d8c9'];
+  const BURST_COLORS = ['#ff5a36', '#ff7a52', '#ffb703', '#ff9a76'];
   const MAX_DOTS = 60;
   let activeDots = 0;
   function gravityBurst(host, cx, cy, jumpDelta, { scale = 1 } = {}) {
